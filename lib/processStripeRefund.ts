@@ -65,15 +65,19 @@ export async function processStripeRefund(
 
   assertStripeEnvironment(payment.livemode);
 
+  const isGuestTicket = payment.metadata.purchase_kind === "session_ticket";
+  const reservationId = payment.metadata.ticket_reservation_id;
   const orderId = payment.metadata.order_id;
 
-  // Ignore refunds for payments outside this integration.
-  if (!orderId) {
-    return "ignored";
-  }
-
-  if (!uuidPattern.test(orderId)) {
-    throw new Error("Invalid refund order reference.");
+  if (isGuestTicket) {
+    if (!reservationId || !uuidPattern.test(reservationId)) {
+      throw new Error("Invalid ticket refund reference.");
+    }
+  } else {
+    if (!orderId) return "ignored";
+    if (!uuidPattern.test(orderId)) {
+      throw new Error("Invalid refund order reference.");
+    }
   }
 
   const refundPaymentId =
@@ -112,6 +116,32 @@ export async function processStripeRefund(
   }
 
   const database = createAdminDatabase();
+
+  if (isGuestTicket) {
+    if (charge.amount !== 5900 || charge.currency !== "aud") {
+      throw new Error("Ticket refund amount or currency mismatch.");
+    }
+
+    if (refund.status !== "succeeded" || refund.amount !== 5900) {
+      return "review";
+    }
+
+    const { data, error } = await database.rpc(
+      "record_guest_session_ticket_refund",
+      {
+        p_reservation_id: reservationId,
+        p_payment_intent_id: payment.id,
+        p_stripe_environment: charge.livemode ? "live" : "sandbox",
+        p_refund_id: refund.id,
+      },
+    );
+
+    if (error || data !== "recorded") {
+      throw new Error("Guest ticket refund could not be recorded.");
+    }
+
+    return "recorded";
+  }
 
   const { data, error } = await database.rpc(
     "record_stripe_refund",

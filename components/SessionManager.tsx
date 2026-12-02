@@ -13,6 +13,7 @@ type SearchParams = Promise<{
   edit?: string | string[];
   error?: string | string[];
   saved?: string | string[];
+  history?: string | string[];
 }>;
 
 const fields =
@@ -37,10 +38,16 @@ export default async function SessionManager({
 
   const editId = typeof params.edit === "string" ? params.edit : "";
 
-  const { data, error } = await database
-    .from("program_sessions")
-    .select(fields)
-    .order("starts_at", { ascending: true })
+  const showPast = params.history === "1";
+  const now = new Date().toISOString();
+  const query = database.from("program_sessions").select(fields);
+
+  const { data, error } = await (
+    showPast
+      ? query.lte("ends_at", now).order("ends_at", { ascending: false })
+      : query.gt("ends_at", now).order("starts_at", { ascending: true })
+  )
+    .order("id", { ascending: true })
     .limit(100);
 
   if (error) {
@@ -117,7 +124,7 @@ export default async function SessionManager({
 
             {editing && (
               <Link
-                href="/admin/sessions#session-form"
+                href={showPast ? "/admin/sessions?history=1#session-form" : "/admin/sessions#session-form"}
                 prefetch={false}
                 className="text-sm font-bold underline underline-offset-4"
               >
@@ -300,16 +307,31 @@ export default async function SessionManager({
           )}
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-2xl font-black">Scheduled sessions</h2>
+        <section id="session-list" className="mt-10 scroll-mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-2xl font-black">
+              {showPast ? "Past sessions" : "Scheduled sessions"}
+            </h2>
+            <Link
+              href={showPast ? "/admin/sessions#session-list" : "/admin/sessions?history=1#session-list"}
+              prefetch={false}
+              className="rounded-full border border-[#173A2C]/25 px-5 py-3 text-sm font-bold hover:bg-[#E8EBDD]"
+            >
+              {showPast ? "Hide past sessions" : "Show past sessions"}
+            </Link>
+          </div>
           <p className="mt-3 text-sm text-[#52645A]">
-            Showing up to 100 sessions, earliest first.
+            {showPast
+              ? "Showing up to 100 finished sessions, most recently finished first."
+              : "Showing up to 100 upcoming or in-progress sessions, earliest first."}
           </p>
 
           <div className="mt-6 space-y-4">
             {sessions.length === 0 && (
               <p className="rounded-2xl bg-[#E8EBDD] p-6">
-                No sessions yet. Create your first draft above.
+                {showPast
+                  ? "No past sessions to show."
+                  : "No upcoming or in-progress sessions. You can create a draft above."}
               </p>
             )}
 
@@ -367,7 +389,7 @@ export default async function SessionManager({
                 </dl>
 
                 <Link
-                  href={`/admin/sessions?edit=${session.id}#session-form`}
+                  href={`/admin/sessions?edit=${session.id}${showPast ? "&history=1" : ""}#session-form`}
                   prefetch={false}
                   className="mt-6 inline-block rounded-full border border-[#173A2C]/25 px-5 py-3 text-sm font-bold"
                 >

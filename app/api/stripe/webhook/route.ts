@@ -4,6 +4,7 @@ import {
   assertStripeEnvironment,
   getStripe,
 } from "../../../../lib/stripe";
+import { processSessionTicketCheckout } from "../../../../lib/processSessionTicketCheckout";
 import { processStripeCheckout } from "../../../../lib/processStripeCheckout";
 import { processStripeRefund } from "../../../../lib/processStripeRefund";
 
@@ -22,14 +23,9 @@ function json(body: object, status = 200) {
 }
 
 async function readRawBody(request: NextRequest) {
-  const declaredLength = Number(
-    request.headers.get("content-length"),
-  );
+  const declaredLength = Number(request.headers.get("content-length"));
 
-  if (
-    Number.isFinite(declaredLength) &&
-    declaredLength > maximumBodyBytes
-  ) {
+  if (Number.isFinite(declaredLength) && declaredLength > maximumBodyBytes) {
     throw new Error("Request too large.");
   }
 
@@ -67,10 +63,7 @@ export async function POST(request: NextRequest) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
 
   if (!secret?.startsWith("whsec_")) {
-    return json(
-      { error: "Payment notifications are not configured." },
-      503,
-    );
+    return json({ error: "Payment notifications are not configured." }, 503);
   }
 
   const signature = request.headers.get("stripe-signature");
@@ -84,10 +77,7 @@ export async function POST(request: NextRequest) {
   try {
     stripe = getStripe();
   } catch {
-    return json(
-      { error: "Payment processing is not configured." },
-      503,
-    );
+    return json({ error: "Payment processing is not configured." }, 503);
   }
 
   let body: Buffer;
@@ -101,50 +91,35 @@ export async function POST(request: NextRequest) {
   let event: Stripe.Event;
 
   try {
-    event = stripe.webhooks.constructEvent(
-      body,
-      signature,
-      secret,
-    );
+    event = stripe.webhooks.constructEvent(body, signature, secret);
   } catch {
-    return json(
-      { error: "Invalid notification signature." },
-      400,
-    );
+    return json({ error: "Invalid notification signature." }, 400);
   }
 
   try {
     assertStripeEnvironment(event.livemode);
   } catch {
     return json(
-      {
-        error:
-          "Notification does not match the configured payment mode.",
-      },
+      { error: "Notification does not match the configured payment mode." },
       400,
     );
   }
 
-  // Continue processing existing payments and refunds even
-  // when starting new checkouts has been disabled.
+  // Existing payments and refunds must still be processed
+  // even when the site is not accepting new checkouts.
   try {
     const result = event.type.startsWith("refund.")
       ? await processStripeRefund(event)
-      : await processStripeCheckout(event);
+      : (await processSessionTicketCheckout(event)) ??
+        (await processStripeCheckout(event));
 
     if (result === "review") {
-      console.error(
-        "Stripe notification requires review:",
-        event.id,
-      );
+      console.error("Stripe notification requires review:", event.id);
     }
 
     return json({ received: true });
   } catch {
-    console.error(
-      "Stripe notification processing failed:",
-      event.id,
-    );
+    console.error("Stripe notification processing failed:", event.id);
 
     return json(
       { error: "Payment processing could not be completed." },

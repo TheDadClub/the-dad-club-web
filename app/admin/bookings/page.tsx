@@ -44,6 +44,11 @@ const views = [
     label: "Booking changes",
     href: "/admin/bookings?view=changes",
   },
+  {
+    value: "guest-tickets",
+    label: "Guest session tickets",
+    href: "/admin/bookings/guest-tickets",
+  },
 ];
 
 async function BookingsContent({

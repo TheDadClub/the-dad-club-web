@@ -2,6 +2,8 @@ import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import SessionTicketForm from "./SessionTicketForm";
+import SessionTicketNotice from "./SessionTicketNotice";
 import { sessionTitle, sessionTimeZone } from "../lib/programSessions";
 import { sessionInformation } from "../lib/sessionInformation";
 
@@ -20,6 +22,7 @@ type UpcomingSession = {
   ends_at: string;
   venue_name: string;
   venue_address: string;
+  seats_available?: boolean;
 };
 
 const dateFormat = new Intl.DateTimeFormat("en-AU", {
@@ -54,6 +57,11 @@ function SessionUpdates({ unavailable = false }: { unavailable?: boolean }) {
 async function UpcomingSessions() {
   await connection();
 
+  const ticketSessionId =
+    process.env.SESSION_TICKET_CHECKOUT_ENABLED === "true"
+      ? process.env.SESSION_TICKET_LIVE_SESSION_ID?.trim()
+      : undefined;
+
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
 
@@ -74,7 +82,11 @@ async function UpcomingSessions() {
       },
     });
 
-    const { data, error } = await database.rpc("list_upcoming_duke_sessions");
+    const { data, error } = await database.rpc(
+      ticketSessionId
+        ? "list_upcoming_duke_ticket_availability"
+        : "list_upcoming_duke_sessions",
+    );
 
     if (error) {
       console.error("Upcoming sessions lookup failed:", error.code);
@@ -95,11 +107,21 @@ async function UpcomingSessions() {
     <>
       <p className="mt-3 leading-relaxed text-[#52645A]">
         All sessions listed here are in person. Times are local to Adelaide.
-        This list shows confirmed dates and does not reserve a place.
+        Where ticket sales are open, you can book one seat for A$59.
       </p>
 
       <ul className="mt-5 space-y-3">
         {sessions.map((session) => {
+          const isTicketDate = ticketSessionId === session.session_id;
+
+          if (isTicketDate && session.seats_available === true) {
+            return (
+              <li key={session.session_id}>
+                <SessionTicketForm session={session} />
+              </li>
+            );
+          }
+
           const start = new Date(session.starts_at);
           const end = new Date(session.ends_at);
 
@@ -126,6 +148,9 @@ async function UpcomingSessions() {
               <p className="mt-2 text-sm text-[#52645A]">
                 {session.venue_name} · {session.venue_address}
               </p>
+              {isTicketDate && session.seats_available === false && (
+                <p className="mt-3 text-sm font-extrabold">Sold out</p>
+              )}
             </li>
           );
         })}
@@ -160,6 +185,9 @@ export default function ProgramTimeline() {
 
       <div className="mt-8 max-w-2xl rounded-[24px] bg-[#E8EBDD] p-5 sm:p-7">
         <h3 className="text-xl font-black tracking-tight">Upcoming sessions</h3>
+        <Suspense fallback={null}>
+          <SessionTicketNotice />
+        </Suspense>
         <Suspense
           fallback={
             <p className="mt-3 text-sm text-[#52645A]">Loading session dates…</p>
