@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminDatabase } from "../../../../lib/admin";
+import { sessionInformation } from "../../../../lib/sessionInformation";
 import { assertStripeEnvironment, getStripe, getStripeEnvironment } from "../../../../lib/stripe";
 
 export const maxDuration = 120;
@@ -20,11 +21,18 @@ function reply(message: string, status: number) {
   return new NextResponse(message, { status, headers: responseHeaders });
 }
 
-function returnToProgram(status: string) {
-  const url = new URL("/", liveOrigin);
+function ticketReturnUrl(status: string, sessionSlug?: string) {
+  const url = new URL(sessionSlug ? `/sessions/${sessionSlug}` : "/", liveOrigin);
   url.searchParams.set("ticket_status", status);
-  url.hash = "program";
-  return NextResponse.redirect(url, { status: 303, headers: responseHeaders });
+  url.hash = "upcoming-dates";
+  return url;
+}
+
+function returnToProgram(status: string) {
+  return NextResponse.redirect(ticketReturnUrl(status), {
+    status: 303,
+    headers: responseHeaders,
+  });
 }
 
 async function readForm(request: NextRequest) {
@@ -107,8 +115,21 @@ export async function POST(request: NextRequest) {
     return returnToProgram("invalid");
   }
 
+  const requestedSlug = form.get("session_slug");
+  const sessionSlug = sessionInformation.find(
+    (session) => session.slug === requestedSlug,
+  )?.slug;
+
+  function returnToProgram(status: string) {
+    return NextResponse.redirect(ticketReturnUrl(status, sessionSlug), {
+      status: 303,
+      headers: responseHeaders,
+    });
+  }
+
   const fields = new Set([
     "session_id",
+    "session_slug",
     "reviewed_session",
     "terms_version",
     "terms_accepted",
@@ -210,8 +231,8 @@ export async function POST(request: NextRequest) {
         payment_intent_data: { metadata },
         payment_method_configuration: paymentConfig,
         expires_at: Math.floor(Date.now() / 1000) + 35 * 60,
-        success_url: `${liveOrigin}/?ticket_status=submitted#program`,
-        cancel_url: `${liveOrigin}/?ticket_status=cancelled#program`,
+        success_url: ticketReturnUrl("submitted", sessionSlug).toString(),
+        cancel_url: ticketReturnUrl("cancelled", sessionSlug).toString(),
       },
       { idempotencyKey: `session-ticket/${reservationId}` },
     );

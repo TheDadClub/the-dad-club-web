@@ -1,7 +1,8 @@
 import Turnstile from "./Turnstile";
-import { displaySessionDate, sessionTitle } from "../lib/programSessions";
+import { sessionTimeZone, sessionTitle } from "../lib/programSessions";
 
 type SessionTicketFormProps = {
+  sessionSlug?: string;
   session: {
     session_id: string;
     session_number: number;
@@ -12,17 +13,33 @@ type SessionTicketFormProps = {
   };
 };
 
-export default function SessionTicketForm({ session }: SessionTicketFormProps) {
+const dateFormat = new Intl.DateTimeFormat("en-AU", {
+  dateStyle: "full",
+  timeZone: sessionTimeZone,
+});
+
+const timeFormat = new Intl.DateTimeFormat("en-AU", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: sessionTimeZone,
+});
+
+export default function SessionTicketForm({ session, sessionSlug }: SessionTicketFormProps) {
   const headingId = `ticket-${session.session_id}`;
+  const start = new Date(session.starts_at);
+  const end = new Date(session.ends_at);
+  const startDate = dateFormat.format(start);
+  const endDate = dateFormat.format(end);
 
   return (
     <form
       action="/api/session-tickets/checkout"
       method="post"
       aria-labelledby={headingId}
-      className="rounded-2xl border border-[#173A2C]/15 bg-[#FBF8F0] p-4 sm:p-5"
+      className="rounded-2xl border border-[#173A2C]/15 bg-[#FBF8F0] p-5 sm:p-6"
     >
       <input type="hidden" name="session_id" value={session.session_id} />
+      {sessionSlug && <input type="hidden" name="session_slug" value={sessionSlug} />}
       <input type="hidden" name="terms_version" value="session-ticket-v1" />
       <input
         type="hidden"
@@ -36,55 +53,62 @@ export default function SessionTicketForm({ session }: SessionTicketFormProps) {
         })}
       />
 
-      <h4 id={headingId} className="font-extrabold text-[#173A2C]">
-        {sessionTitle(session.session_number)}
-      </h4>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h4 id={headingId} className="text-2xl font-black tracking-tight">
+          {sessionTitle(session.session_number)}
+        </h4>
+        <span className="rounded-full bg-[#E8EBDD] px-3 py-1 text-sm font-extrabold">
+          A$59 per person
+        </span>
+      </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-[#52645A]">
-        <time dateTime={session.starts_at}>
-          {displaySessionDate(session.starts_at)}
-        </time>
-        {" to "}
-        <time dateTime={session.ends_at}>
-          {displaySessionDate(session.ends_at)}
-        </time>
-        {" (Adelaide time)"}
+      <p className="mt-3 font-bold">
+        <time dateTime={session.starts_at}>{startDate}</time>
       </p>
-
       <p className="mt-1 text-sm text-[#52645A]">
-        {session.venue_name} · {session.venue_address}
+        <time dateTime={session.starts_at}>{timeFormat.format(start)}</time>
+        {" – "}
+        <time dateTime={session.ends_at}>
+          {endDate === startDate
+            ? timeFormat.format(end)
+            : `${endDate}, ${timeFormat.format(end)}`}
+        </time>
+        {" · Adelaide time"}
       </p>
 
       <p className="mt-3 text-sm leading-relaxed text-[#52645A]">
-        A$59 for one seat at this in-person session. Food and drinks can be
-        purchased separately at the venue. Your seat is confirmed when payment
-        is verified.
+        <strong className="text-[#173A2C]">{session.venue_name}</strong>
+        <br />
+        {session.venue_address}
+      </p>
+      <p className="mt-2 text-sm text-[#52645A]">
+        Food and drinks available separately.
       </p>
 
-      <div className="mt-4 space-y-2 text-sm leading-relaxed text-[#52645A]">
-        <h5 className="font-extrabold text-[#173A2C]">If plans change</h5>
-        <p>
-          <strong>If you can’t attend:</strong> Email{" "}
-          <a href="mailto:hello@thedadclub.com.au" className="underline underline-offset-2">
-            hello@thedadclub.com.au
-          </a>{" "}
-          at least 48 hours before the session to request a transfer.
-          We’ll move your ticket to another date for the same session if a
-          seat is available. If we can’t offer a suitable date, we’ll
-          refund your ticket in full.
-        </p>
-        <p>
-          If you have less than 48 hours’ notice, email us as soon as you
-          can. We’ll consider your request case by case.
-        </p>
-        <p>
-          <strong>If we cancel or change the session date:</strong> You
-          can choose a full refund or transfer to another available date
-          for the same session.
-        </p>
-      </div>
+      <details className="mt-5 text-sm leading-relaxed text-[#52645A]">
+        <summary className="cursor-pointer font-bold text-[#173A2C] underline underline-offset-4">
+          Ticket terms and cancellations
+        </summary>
+        <div className="mt-3 space-y-3">
+          <p>Your A$59 ticket confirms one seat once payment is verified.</p>
+          <p>
+            If you can’t attend, email{" "}
+            <a href="mailto:hello@thedadclub.com.au" className="underline">
+              hello@thedadclub.com.au
+            </a>{" "}
+            at least 48 hours before the session. We’ll transfer your ticket
+            to another available date for the same session, or refund it in
+            full if we can’t offer a suitable date. With less than 48 hours’
+            notice, we’ll consider your request case by case.
+          </p>
+          <p>
+            If we cancel or change the date, you can choose a full refund
+            or a transfer to another available date for the same session.
+          </p>
+        </div>
+      </details>
 
-      <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-[#173A2C]">
+      <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed">
         <input
           type="checkbox"
           name="terms_accepted"
@@ -92,7 +116,7 @@ export default function SessionTicketForm({ session }: SessionTicketFormProps) {
           required
           className="mt-1 size-4 shrink-0 accent-[#173A2C]"
         />
-        <span>I agree to buy one A$59 ticket for the session shown above and accept the ticket terms.</span>
+        <span>I’ve checked the date and accept the ticket terms.</span>
       </label>
 
       <div className="mt-4">
@@ -103,7 +127,7 @@ export default function SessionTicketForm({ session }: SessionTicketFormProps) {
         type="submit"
         className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#173A2C] px-5 py-3 text-center text-sm font-extrabold text-[#F4F0E5] hover:bg-[#245540] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173A2C] sm:w-auto"
       >
-        Continue to checkout — A$59
+        Book this session — A$59 →
       </button>
     </form>
   );

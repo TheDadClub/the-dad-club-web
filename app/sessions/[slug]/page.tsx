@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteHeader from "../../../components/SiteHeader";
 import SiteFooter from "../../../components/SiteFooter";
+import UpcomingSessions from "../../../components/UpcomingSessions";
 import {
   getSessionInformation,
   sessionInformation,
@@ -76,12 +77,11 @@ export default async function SessionPage({
             {session.description}
           </p>
 
-          <a
-            href="#register-interest"
-            className="mt-8 inline-block rounded-full bg-[#173A2C] px-7 py-4 text-sm font-extrabold text-[#F4F0E5] transition hover:bg-[#245540] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C96632]"
-          >
-            REGISTER YOUR INTEREST →
-          </a>
+          <UpcomingSessions
+            heading={`Upcoming dates for ${session.title}`}
+            sessionNumber={session.number}
+            sessionSlug={session.slug}
+          />
         </section>
 
         <section className="bg-[#E8EBDD] px-5 py-16 md:px-10 md:py-20">
@@ -124,34 +124,10 @@ export default async function SessionPage({
           </h2>
 
           <p className="mt-6 max-w-3xl leading-relaxed text-[#52645A]">
-            We are planning online and face-to-face options. Dates,
-            locations and delivery options will be confirmed before
-            bookings open.
+            Meet other first-time dads in a small, facilitated group
+            in Adelaide. Check the dates above to see when this
+            session is running.
           </p>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <article className="rounded-[24px] border border-[#173A2C]/15 bg-[#FBF8F0] p-6 sm:p-8">
-              <h3 className="text-xl font-black">Online</h3>
-
-              <p className="mt-4 leading-relaxed text-[#52645A]">
-                Join a live, facilitated group using Microsoft Teams.
-                You will need a suitable device, reliable internet
-                and somewhere private to take part. Joining details
-                will be provided when a session is confirmed.
-              </p>
-            </article>
-
-            <article className="rounded-[24px] border border-[#173A2C]/15 bg-[#FBF8F0] p-6 sm:p-8">
-              <h3 className="text-xl font-black">Face to face</h3>
-
-              <p className="mt-4 leading-relaxed text-[#52645A]">
-                Meet other first-time fathers in a facilitated group
-                at a local venue. Register your location so we can
-                understand demand and let you know about relevant
-                opportunities.
-              </p>
-            </article>
-          </div>
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#52645A]">
             Sessions are for adults aged 18 and over. The focus is
@@ -176,8 +152,7 @@ export default async function SessionPage({
             <p className="mt-6 max-w-3xl leading-relaxed text-[#D8E1D8]">
               Leave your details through our interest form and
               we&apos;ll contact you about upcoming program options.
-              You can mention this session and your preferred
-              delivery mode in the optional message field.
+              You can mention this session in the optional message field.
             </p>
 
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#D8E1D8]">
