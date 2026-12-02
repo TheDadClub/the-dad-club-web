@@ -16,6 +16,7 @@ export async function processSessionTicketCheckout(
   if (
     event.type !== "checkout.session.completed" &&
     event.type !== "checkout.session.async_payment_succeeded" &&
+    event.type !== "checkout.session.async_payment_failed" &&
     event.type !== "checkout.session.expired"
   ) {
     return null;
@@ -103,6 +104,56 @@ export async function processSessionTicketCheckout(
 
     if (error || (data !== "released" && data !== "confirmed")) {
       throw new Error("Expired ticket hold could not be settled.");
+    }
+
+    return data === "confirmed" ? "review" : "released";
+  }
+
+  if (
+    event.type === "checkout.session.async_payment_failed" &&
+    checkout.payment_status !== "paid"
+  ) {
+    const failedPaymentId =
+      typeof checkout.payment_intent === "string"
+        ? checkout.payment_intent
+        : checkout.payment_intent?.id;
+
+    if (
+      checkout.status !== "complete" ||
+      checkout.payment_status !== "unpaid" ||
+      !failedPaymentId
+    ) {
+      throw new Error("Failed ticket checkout details are incomplete.");
+    }
+
+    const payment = await stripe.paymentIntents.retrieve(failedPaymentId);
+    assertStripeEnvironment(payment.livemode);
+
+    if (
+      payment.metadata.purchase_kind !== "session_ticket" ||
+      payment.metadata.ticket_reservation_id !== reservationId ||
+      payment.amount !== 5900 ||
+      payment.currency !== "aud"
+    ) {
+      throw new Error("Failed payment does not match the ticket.");
+    }
+
+    if (
+      payment.status !== "requires_payment_method" &&
+      payment.status !== "canceled"
+    ) {
+      // Keep the seat held if a newer payment attempt may still succeed.
+      throw new Error("Ticket payment is not in a failed state.");
+    }
+
+    const { data, error } = await database.rpc("settle_session_ticket", {
+      ...settlement,
+      // This existing action releases a hold after a verified unpaid outcome.
+      p_action: "release_expired",
+    });
+
+    if (error || (data !== "released" && data !== "confirmed")) {
+      throw new Error("Failed ticket payment could not be settled.");
     }
 
     return data === "confirmed" ? "review" : "released";

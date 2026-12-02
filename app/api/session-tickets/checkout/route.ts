@@ -225,9 +225,10 @@ export async function POST(request: NextRequest) {
     if (
       !url || url.origin !== "https://checkout.stripe.com" ||
       checkout.status !== "open" || !Array.isArray(methods) ||
-      methods.length !== 1 || methods[0] !== "card"
+      !methods.includes("card") ||
+      methods.some((method) => method !== "card" && method !== "link")
     ) {
-      throw new Error("Expected an open, card-only Checkout Session.");
+      throw new Error("Expected an open Checkout Session with Cards and optional Link.");
     }
 
     const { data, error } = await createAdminDatabase().rpc(
