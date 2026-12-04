@@ -12,7 +12,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const poll = getSessionPoll(slug);
   const session = getSessionInformation(slug);
   if (!poll || !session) notFound();
-  return <main className="mx-auto max-w-2xl space-y-6 p-6 text-[#173A2C]">
+  return <div className="min-h-screen bg-[#F4F0E5] text-[#173A2C] [color-scheme:light]"><main className="mx-auto max-w-2xl space-y-6 p-6 text-[#173A2C]">
     <p className="font-bold uppercase">The Dad Club · Session resources</p>
     <h1 className="text-3xl font-black">{session.number === 4 ? "One Year In" : session.title}</h1>
     <p>{session.purpose}</p>
@@ -26,5 +26,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <p>What stood out? What is one small thing you could do this week? Who could help you take that step?</p>
     <p>Use the worksheet or your own notes. Nothing is submitted on this page.</p>
     <Link href="/support" className="underline">Find support</Link>
-  </main>;
+  </main></div>;
 }

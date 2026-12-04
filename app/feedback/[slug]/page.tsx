@@ -27,5 +27,5 @@ async function Content({ params }: Props) {
 }
 
 export default function Page(props: Props) {
-  return <Suspense fallback={<p className="p-6">Loading session feedback…</p>}><Content {...props} /></Suspense>;
+  return <div className="min-h-screen bg-[#F4F0E5] text-[#173A2C] [color-scheme:light]"><Suspense fallback={<p className="p-6">Loading session feedback…</p>}><Content {...props} /></Suspense></div>;
 }
