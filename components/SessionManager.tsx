@@ -81,13 +81,15 @@ export default async function SessionManager({
   const editMissing = Boolean(editId && !editing);
 
   const errorMessage =
-    params.error === "times"
-      ? "Check the dates and times. The end must be after the start. Times that overlap a daylight-saving clock change cannot be used."
-      : params.error === "invalid"
-        ? "Please check all required fields and their permitted lengths."
-        : params.error === "save"
-          ? "The session could not be saved. Please try again."
-          : null;
+    params.error === "poll-rooms-full"
+      ? "Rooms 1, 2 and 3 are already assigned during this time. Choose another time for this session."
+      : params.error === "times"
+        ? "Check the dates and times. The end must be after the start. Times that overlap a daylight-saving clock change cannot be used."
+        : params.error === "invalid"
+          ? "Please check all required fields and their permitted lengths."
+          : params.error === "save"
+            ? "The session could not be saved. Please try again."
+            : null;
 
   return (
     <div className="min-h-screen bg-[#F4F0E5] text-[#173A2C]">

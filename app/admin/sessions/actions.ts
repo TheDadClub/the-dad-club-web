@@ -97,6 +97,7 @@ export async function saveSession(formData: FormData) {
   };
 
   let saved = false;
+  let roomsFull = false;
 
   try {
     if (id) {
@@ -121,6 +122,7 @@ export async function saveSession(formData: FormData) {
         });
 
       saved = !error;
+      roomsFull = error?.code === "PDR01";
 
       if (error) {
         console.error("Session creation failed:", error.code);
@@ -131,7 +133,7 @@ export async function saveSession(formData: FormData) {
   }
 
   if (!saved) {
-    returnWithError("save", id);
+    returnWithError(roomsFull ? "poll-rooms-full" : "save", id);
   }
 
   revalidatePath("/admin/sessions");
