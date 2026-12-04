@@ -16,10 +16,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <p className="font-bold uppercase">The Dad Club · Session resources</p>
     <h1 className="text-3xl font-black">{session.number === 4 ? "One Year In" : session.title}</h1>
     <p>{session.purpose}</p>
-    <a download className="inline-block rounded-full bg-[#173A2C] px-5 py-3 font-bold text-white"
-      href={`/worksheets/Dad_Club_S0${session.number}_Participant_Worksheet.pdf`}>
-      Download participant worksheet (PDF)
-    </a>
+    <div className="space-y-3">
+      <a download className="inline-block rounded-full bg-[#173A2C] px-5 py-3 font-bold text-white"
+        href={`/worksheets/Dad_Club_S0${session.number}_Participant_Worksheet_Fillable.pdf`}>
+        Download fillable worksheet (PDF)
+      </a>
+      <p>Tap the answer boxes to type, then save a copy on your device. If the browser preview won’t let you type, open the saved PDF in an app that supports PDF forms.</p>
+      <a download className="inline-block underline"
+        href={`/worksheets/Dad_Club_S0${session.number}_Participant_Worksheet.pdf`}>
+        Download print worksheet (PDF)
+      </a>
+    </div>
     <h2 className="text-xl font-bold">Topics to revisit</h2>
     <ul className="list-disc space-y-2 pl-6">{session.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
     <h2 className="text-xl font-bold">Take a moment to reflect</h2>
