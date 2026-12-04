@@ -16,7 +16,7 @@ export async function submitPollVote(
   const retry: PollState = { status: "retry", message: "We couldn’t submit your vote. Please try again." };
   if (!poll || process.env.SESSION_POLLS_ENABLED !== "true" || !pollIdPattern.test(pollId)) return closed;
   const option = form.get("choice");
-  if (typeof option !== "string" || !/^[1-4]$/.test(option)) return retry;
+  if (typeof option !== "string" || !/^[1-7]$/.test(option) || Number(option) > poll.options.length) return retry;
   try {
     const database = createAdminDatabase();
     const live = await database.rpc("resolve_session_poll_room", {

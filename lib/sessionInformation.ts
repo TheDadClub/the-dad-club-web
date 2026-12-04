@@ -90,5 +90,5 @@ export const sessionInformation = information.map((session) => {
 });
 
 export function getSessionInformation(slug: string) {
-  return sessionInformation.find((session) => session.slug === slug);
+  return sessionInformation.find((session) => session.slug === (slug === "one-year-in" ? "adjusting" : slug));
 }

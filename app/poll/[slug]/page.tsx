@@ -29,7 +29,7 @@ async function PollContent({ params, searchParams }: Props) {
   return (
     <main className="mx-auto max-w-lg space-y-6 p-6">
       <p className="font-bold uppercase tracking-wider">The Dad Club · Live poll</p>
-      <h1 className="text-3xl font-black">{session.title}</h1>
+      <h1 className="text-3xl font-black">{session.number === 4 ? "One Year In" : session.title}</h1>
       <p>Taking part is optional. We don’t ask for your name or email.</p>
       {rehearsal && <p className="font-bold">Rehearsal · Room {room}</p>}
       {error ? <p role="alert">Voting is temporarily unavailable. Please reload to try again.</p> : typeof pollId === "string" ? (

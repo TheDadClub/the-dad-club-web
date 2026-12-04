@@ -3,30 +3,34 @@
 import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "../../../lib/admin";
-import { beginningPoll, pollIdPattern } from "../../../lib/sessionPolls";
+import { getSessionPoll, pollIdPattern } from "../../../lib/sessionPolls";
 
 export async function manageSessionPoll(form: FormData) {
   const { database } = await requireAdmin();
   if (process.env.SESSION_POLLS_ENABLED !== "true") redirect("/admin/polls");
+  const slug = form.get("session");
+  const selected = typeof slug === "string" ? getSessionPoll(slug) : undefined;
+  if (!selected) redirect("/admin/polls");
+  const destination = `/admin/polls?session=${selected.slug}`;
   const id = form.get("id");
   const action = form.get("operation");
   let ok = false;
 
   if (action === "create-rehearsal") {
     const result = await database.from("session_polls").insert({
-      rehearsal_session_number: beginningPoll.sessionNumber,
-      question_key: beginningPoll.key,
+      rehearsal_session_number: selected.sessionNumber,
+      question_key: selected.key,
       group_code: randomBytes(5).toString("hex"),
     });
     ok = !result.error;
   } else if (typeof id === "string" && pollIdPattern.test(id)) {
     if (action === "create") {
       const { data, error } = await database.from("program_sessions")
-        .select("id").eq("id", id).eq("session_number", beginningPoll.sessionNumber)
+        .select("id").eq("id", id).eq("session_number", selected.sessionNumber)
         .eq("status", "published").maybeSingle();
       if (!error && data) {
         const result = await database.from("session_polls").insert({
-          session_id: id, question_key: beginningPoll.key,
+          session_id: id, question_key: selected.key,
           group_code: randomBytes(5).toString("hex"),
         });
         ok = !result.error;
@@ -35,7 +39,7 @@ export async function manageSessionPoll(form: FormData) {
       const room = form.get("room");
       if (room === "1" || room === "2" || room === "3") {
         const result = await database.rpc("open_session_poll_room", { p_id: id, p_room: Number(room) });
-        if (!result.error && result.data === "occupied") redirect("/admin/polls?status=occupied");
+        if (!result.error && result.data === "occupied") redirect(`${destination}&status=occupied`);
         ok = !result.error && result.data === "opened";
       }
     } else if (action === "close" || action === "reveal") {
@@ -44,5 +48,5 @@ export async function manageSessionPoll(form: FormData) {
     }
   }
 
-  redirect(`/admin/polls?status=${ok ? "updated" : "retry"}`);
+  redirect(`${destination}&status=${ok ? "updated" : "retry"}`);
 }
