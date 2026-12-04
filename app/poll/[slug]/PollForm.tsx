@@ -25,7 +25,7 @@ export default function PollForm({ slug, room, rehearsal, pollId, question, opti
       </fieldset>
       <label className="flex min-h-12 items-center gap-3">
         <input type="checkbox" name="showInSession" value="yes" className="h-5 w-5 shrink-0" />
-        <span>Include my answer in the anonymous group results shown to this session.</span>
+        <span>Include my answer in the group results shown in this session. Results show totals without names. With as few as two responses, others may work out which answer was mine.</span>
       </label>
       <button type="submit" className="min-h-12 rounded-full bg-[#173A2C] px-6 py-3 font-bold text-[#F4F0E5] disabled:opacity-60" disabled={pending}>
         {pending ? "Submitting…" : "Submit vote"}

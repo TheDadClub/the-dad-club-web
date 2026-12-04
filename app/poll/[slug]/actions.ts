@@ -38,7 +38,7 @@ export async function submitPollVote(
         sameSite: "lax", path: `/poll/${slug}`, maxAge: 4 * 60 * 60,
       });
     }
-    const { data, error } = await database.rpc("cast_session_poll_vote_with_consent", {
+    const { data, error } = await database.rpc("cast_session_poll_vote_with_small_group_consent", {
       p_session_number: poll.sessionNumber, p_question_key: poll.key, p_code: group.group_code,
       p_choice: Number(option),
       p_show_in_session: form.get("showInSession") === "yes",
