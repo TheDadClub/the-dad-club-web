@@ -39,7 +39,7 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
       <section key={session.id} className="space-y-3 rounded-2xl border border-[#173A2C]/20 bg-[#FBF8F0] p-5">
         <h2 className="text-xl font-bold">{session.title}</h2>
         {poll && <>{url && <p><Link className="underline" href={url}>Open participant link · Room {room}</Link></p>}
-          <p>Status: {poll.status}</p>
+          <p>Status: {poll.status === "draft" ? "Scheduled for Room 1" : poll.status}</p>
           {poll.status === "open" && <p>Voting expires {displaySessionDate(poll.closes_at)} unless you close it first.</p>}</>}
         {operation && (
           <form action={manageSessionPoll}>
@@ -80,7 +80,7 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
       {status === "updated" && <p role="status">Poll updated.</p>}
       {status === "occupied" && <p role="alert">That room already has a poll open. Close it first or use a different room and its matching link.</p>}
       {status === "retry" && <p role="alert">Couldn’t make that change. Check the current poll status and try again.</p>}
-      <p>Open voting when the group is ready. Closing is final. Results are only visible here after you reveal them and the privacy checks pass. Two votes are enough for results when both participants opt in under the current small-group consent wording.</p>
+      <p>Room 1 voting opens at the scheduled start and is available until the scheduled finish unless you close it sooner. Use Open voting to open early or to use a different room. Closing is final. Results are only visible here after you reveal them and the privacy checks pass. Two votes are enough for results when both participants opt in under the current small-group consent wording.</p>
       <Link className="underline" href={`/poll/${selected.slug}`}>Open participant page</Link>
       <details className="space-y-3">
         <summary className="cursor-pointer underline">Permanent PowerPoint presenter links</summary>

@@ -32,7 +32,7 @@ async function PollContent({ params, searchParams }: Props) {
       <p>Taking part is optional. We don’t ask for your name or email.</p>
       {error ? <p role="alert">Voting is temporarily unavailable. Please reload to try again.</p> : typeof pollId === "string" ? (
         <PollForm key={pollId} slug={slug} room={room} pollId={pollId} question={poll.question} options={poll.options} />
-      ) : <p role="status">Voting isn’t open right now. Reload when your facilitator opens it.</p>}
+      ) : <p role="status">Voting isn’t open right now. If your session is about to start, reload at the scheduled start time.</p>}
     </main>
   );
 }
