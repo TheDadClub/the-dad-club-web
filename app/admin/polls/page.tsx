@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "../../../lib/admin";
 import { beginningPoll, getSessionPoll, sessionPolls } from "../../../lib/sessionPolls";
 import { displaySessionDate, sessionTypes } from "../../../lib/programSessions";
+import { pollPresenterLink } from "../../../lib/pollPresenter";
 import { manageSessionPoll } from "./actions";
 
 type SearchParams = Promise<{ status?: string; session?: string }>;
@@ -81,6 +82,16 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
       {status === "retry" && <p role="alert">Couldn’t make that change. Check the current poll status and try again.</p>}
       <p>Open voting when the group is ready. Closing is final. Results are only visible here after you reveal them and the privacy checks pass. Two votes are enough for results when both participants opt in under the current small-group consent wording.</p>
       <Link className="underline" href={`/poll/${selected.slug}`}>Open participant page</Link>
+      <details className="space-y-3">
+        <summary className="cursor-pointer underline">Permanent PowerPoint presenter links</summary>
+        <p className="text-sm">Add the matching room link to your presenter deck once. Sign in before the session. Clicking the slide button closes the poll that is open for this session and room.</p>
+        {[1, 2, 3].map((room) => (
+          <label key={room} className="block text-sm">Room {room}
+            <input readOnly value={pollPresenterLink(selected.slug, room)}
+              className="block w-full rounded-md border px-2 py-1" />
+          </label>
+        ))}
+      </details>
       {cards.length ? cards : <p>No published deliveries for this session.</p>}
     </>
   );
