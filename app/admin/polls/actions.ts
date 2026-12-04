@@ -12,7 +12,14 @@ export async function manageSessionPoll(form: FormData) {
   const action = form.get("operation");
   let ok = false;
 
-  if (typeof id === "string" && pollIdPattern.test(id)) {
+  if (action === "create-rehearsal") {
+    const result = await database.from("session_polls").insert({
+      rehearsal_session_number: beginningPoll.sessionNumber,
+      question_key: beginningPoll.key,
+      group_code: randomBytes(5).toString("hex"),
+    });
+    ok = !result.error;
+  } else if (typeof id === "string" && pollIdPattern.test(id)) {
     if (action === "create") {
       const { data, error } = await database.from("program_sessions")
         .select("id").eq("id", id).eq("session_number", beginningPoll.sessionNumber)

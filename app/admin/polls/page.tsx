@@ -20,8 +20,15 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
     .order("starts_at", { ascending: false }).limit(30);
   if (error) return <p role="alert">Couldn’t load the deliveries. Check that the poll migration has been applied.</p>;
 
-  const cards = await Promise.all((sessions ?? []).map(async (session) => {
-    const poll = session.session_polls[0];
+  const { data: rehearsals, error: rehearsalError } = await database.from("session_polls")
+    .select("id,group_code,status,closes_at,rehearsal_created_at")
+    .eq("rehearsal_session_number", beginningPoll.sessionNumber)
+    .eq("question_key", beginningPoll.key)
+    .order("rehearsal_created_at", { ascending: false }).limit(30);
+
+  async function renderCard(session: { id: string; title: string }, poll?: {
+    id: string; group_code: string; status: string; closes_at: string;
+  }) {
     const snapshot = poll?.status === "revealed"
       ? await database.rpc("get_session_poll_snapshot", { p_id: poll.id })
       : null;
@@ -29,7 +36,7 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
 
     return (
       <section key={session.id} className="space-y-3 rounded-2xl border border-[#173A2C]/20 bg-[#FBF8F0] p-5">
-        <h2 className="text-xl font-bold">{displaySessionDate(session.starts_at)} · {session.venue_name}</h2>
+        <h2 className="text-xl font-bold">{session.title}</h2>
         {poll && <><p>Group code: <strong className="font-mono">{poll.group_code.toUpperCase()}</strong></p>
           <p>Status: {poll.status}</p>
           {poll.status === "open" && <p>Voting expires {displaySessionDate(poll.closes_at)} unless you close it first.</p>}</>}
@@ -50,7 +57,16 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
         )}
       </section>
     );
-  }));
+  }
+
+  const [cards, rehearsalCards] = await Promise.all([
+    Promise.all((sessions ?? []).map((session) => renderCard({
+      id: session.id, title: `${displaySessionDate(session.starts_at)} · ${session.venue_name}`,
+    }, session.session_polls[0]))),
+    Promise.all((rehearsals ?? []).map((poll) => renderCard({
+      id: poll.id, title: `Rehearsal · ${poll.group_code.toUpperCase()}`,
+    }, poll))),
+  ]);
 
   return (
     <>
@@ -58,6 +74,16 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
       {status === "retry" && <p role="alert">Couldn’t make that change. Check the current poll status and try again.</p>}
       <p>Open voting when the group is ready. Closing is final. Results are only visible here after you reveal them and the privacy checks pass.</p>
       <Link className="underline" href="/poll/the-beginning">Open participant page</Link>
+      <section aria-labelledby="rehearsal-title" className="space-y-4">
+        <h2 id="rehearsal-title" className="text-xl font-bold">Rehearsals</h2>
+        <p>Rehearsal polls use the same participant page and stay out of the public schedule.</p>
+        {rehearsalError ? <p role="alert">Couldn’t load rehearsals. Check that the rehearsal migration has been applied.</p> : (
+          <form action={manageSessionPoll}>
+            <button className={button} name="operation" value="create-rehearsal">Create rehearsal poll</button>
+          </form>
+        )}
+        {rehearsalCards}
+      </section>
       {cards.length ? cards : <p>No published deliveries for The Beginning.</p>}
     </>
   );
