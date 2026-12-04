@@ -14,35 +14,43 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
   const { status } = await searchParams;
 
   const { data: sessions, error } = await database.from("program_sessions")
-    .select("id,starts_at,venue_name,session_polls(id,group_code,status,closes_at)")
+    .select("id,starts_at,venue_name,session_polls(id,room,status,closes_at)")
     .eq("session_number", beginningPoll.sessionNumber).eq("status", "published")
     .eq("session_polls.question_key", beginningPoll.key)
     .order("starts_at", { ascending: false }).limit(30);
   if (error) return <p role="alert">Couldn’t load the deliveries. Check that the poll migration has been applied.</p>;
 
   const { data: rehearsals, error: rehearsalError } = await database.from("session_polls")
-    .select("id,group_code,status,closes_at,rehearsal_created_at")
+    .select("id,room,status,closes_at,rehearsal_created_at")
     .eq("rehearsal_session_number", beginningPoll.sessionNumber)
     .eq("question_key", beginningPoll.key)
     .order("rehearsal_created_at", { ascending: false }).limit(30);
 
-  async function renderCard(session: { id: string; title: string }, poll?: {
-    id: string; group_code: string; status: string; closes_at: string;
+  async function renderCard(session: { id: string; title: string; rehearsal?: boolean }, poll?: {
+    id: string; room: number | null; status: string; closes_at: string;
   }) {
     const snapshot = poll?.status === "revealed"
       ? await database.rpc("get_session_poll_snapshot", { p_id: poll.id })
       : null;
     const operation = !poll ? "create" : ({ draft: "open", open: "close", closed: "reveal" } as Record<string, string>)[poll.status];
 
+    const room = poll?.room;
+    const url = room ? `/poll/the-beginning${session.rehearsal ? `?rehearsal=1&room=${room}` : room === 1 ? "" : `?room=${room}`}` : null;
+
     return (
       <section key={session.id} className="space-y-3 rounded-2xl border border-[#173A2C]/20 bg-[#FBF8F0] p-5">
         <h2 className="text-xl font-bold">{session.title}</h2>
-        {poll && <><p>Group code: <strong className="font-mono">{poll.group_code.toUpperCase()}</strong></p>
+        {poll && <>{url && <p><Link className="underline" href={url}>Open {session.rehearsal ? "rehearsal" : "participant"} link · Room {room}</Link></p>}
           <p>Status: {poll.status}</p>
           {poll.status === "open" && <p>Voting expires {displaySessionDate(poll.closes_at)} unless you close it first.</p>}</>}
         {operation && (
           <form action={manageSessionPoll}>
             <input type="hidden" name="id" value={poll?.id ?? session.id} />
+            {operation === "open" && <label className="mr-3 inline-block">Room{" "}
+              <select name="room" defaultValue="1" className="rounded-lg border p-2">
+                <option value="1">Room 1 (standard deck)</option><option value="2">Room 2</option><option value="3">Room 3</option>
+              </select>
+            </label>}
             <button className={button} name="operation" value={operation}>
               {({ create: "Create poll", open: "Open voting", close: "Close voting", reveal: "Reveal results" } as Record<string, string>)[operation]}
             </button>
@@ -64,19 +72,20 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
       id: session.id, title: `${displaySessionDate(session.starts_at)} · ${session.venue_name}`,
     }, session.session_polls[0]))),
     Promise.all((rehearsals ?? []).map((poll) => renderCard({
-      id: poll.id, title: `Rehearsal · ${poll.group_code.toUpperCase()}`,
+      id: poll.id, title: `Rehearsal · ${displaySessionDate(poll.rehearsal_created_at)}`, rehearsal: true,
     }, poll))),
   ]);
 
   return (
     <>
       {status === "updated" && <p role="status">Poll updated.</p>}
+      {status === "occupied" && <p role="alert">That room already has a poll open. Close it first or use a different room and its matching link.</p>}
       {status === "retry" && <p role="alert">Couldn’t make that change. Check the current poll status and try again.</p>}
       <p>Open voting when the group is ready. Closing is final. Results are only visible here after you reveal them and the privacy checks pass.</p>
       <Link className="underline" href="/poll/the-beginning">Open participant page</Link>
       <section aria-labelledby="rehearsal-title" className="space-y-4">
         <h2 id="rehearsal-title" className="text-xl font-bold">Rehearsals</h2>
-        <p>Rehearsal polls use the same participant page and stay out of the public schedule.</p>
+        <p>Use the link on the rehearsal card. The presentation QR only opens real deliveries.</p>
         {rehearsalError ? <p role="alert">Couldn’t load rehearsals. Check that the rehearsal migration has been applied.</p> : (
           <form action={manageSessionPoll}>
             <button className={button} name="operation" value="create-rehearsal">Create rehearsal poll</button>

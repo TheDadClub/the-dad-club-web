@@ -31,7 +31,14 @@ export async function manageSessionPoll(form: FormData) {
         });
         ok = !result.error;
       }
-    } else if (action === "open" || action === "close" || action === "reveal") {
+    } else if (action === "open") {
+      const room = form.get("room");
+      if (room === "1" || room === "2" || room === "3") {
+        const result = await database.rpc("open_session_poll_room", { p_id: id, p_room: Number(room) });
+        if (!result.error && result.data === "occupied") redirect("/admin/polls?status=occupied");
+        ok = !result.error && result.data === "opened";
+      }
+    } else if (action === "close" || action === "reveal") {
       const result = await database.rpc("control_session_poll", { p_id: id, p_action: action });
       ok = !result.error && result.data === true;
     }
