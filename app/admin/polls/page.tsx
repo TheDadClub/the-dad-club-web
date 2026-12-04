@@ -22,13 +22,7 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
     .order("starts_at", { ascending: false }).limit(30);
   if (error) return <p role="alert">Couldn’t load the deliveries. Check that the poll migration has been applied.</p>;
 
-  const { data: rehearsals, error: rehearsalError } = await database.from("session_polls")
-    .select("id,room,status,closes_at,rehearsal_created_at")
-    .eq("rehearsal_session_number", selected.sessionNumber)
-    .eq("question_key", selected.key)
-    .order("rehearsal_created_at", { ascending: false }).limit(30);
-
-  async function renderCard(session: { id: string; title: string; rehearsal?: boolean }, poll?: {
+  async function renderCard(session: { id: string; title: string }, poll?: {
     id: string; room: number | null; status: string; closes_at: string;
   }) {
     const snapshot = poll?.status === "revealed"
@@ -36,16 +30,14 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
       : null;
     const operation = !poll ? "create" : ({ draft: "open", open: "close", closed: "reveal" } as Record<string, string>)[poll.status];
 
-    const feedback = !session.rehearsal
-      ? await database.rpc("get_session_qr_feedback_summary", { p_session_id: session.id })
-      : null;
+    const feedback = await database.rpc("get_session_qr_feedback_summary", { p_session_id: session.id });
     const room = poll?.room;
-    const url = room ? `/poll/${selected.slug}${session.rehearsal ? `?rehearsal=1&room=${room}` : room === 1 ? "" : `?room=${room}`}` : null;
+    const url = room ? `/poll/${selected.slug}${room === 1 ? "" : `?room=${room}`}` : null;
 
     return (
       <section key={session.id} className="space-y-3 rounded-2xl border border-[#173A2C]/20 bg-[#FBF8F0] p-5">
         <h2 className="text-xl font-bold">{session.title}</h2>
-        {poll && <>{url && <p><Link className="underline" href={url}>Open {session.rehearsal ? "rehearsal" : "participant"} link · Room {room}</Link></p>}
+        {poll && <>{url && <p><Link className="underline" href={url}>Open participant link · Room {room}</Link></p>}
           <p>Status: {poll.status}</p>
           {poll.status === "open" && <p>Voting expires {displaySessionDate(poll.closes_at)} unless you close it first.</p>}</>}
         {operation && (
@@ -74,14 +66,9 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
     );
   }
 
-  const [cards, rehearsalCards] = await Promise.all([
-    Promise.all((sessions ?? []).map((session) => renderCard({
-      id: session.id, title: `${displaySessionDate(session.starts_at)} · ${session.venue_name}`,
-    }, session.session_polls[0]))),
-    Promise.all((rehearsals ?? []).map((poll) => renderCard({
-      id: poll.id, title: `Rehearsal · ${displaySessionDate(poll.rehearsal_created_at)}`, rehearsal: true,
-    }, poll))),
-  ]);
+  const cards = await Promise.all((sessions ?? []).map((session) => renderCard({
+    id: session.id, title: `${displaySessionDate(session.starts_at)} · ${session.venue_name}`,
+  }, session.session_polls[0])));
 
   return (
     <>
@@ -94,17 +81,6 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
       {status === "retry" && <p role="alert">Couldn’t make that change. Check the current poll status and try again.</p>}
       <p>Open voting when the group is ready. Closing is final. Results are only visible here after you reveal them and the privacy checks pass. Two votes are enough for results when both participants opt in under the current small-group consent wording.</p>
       <Link className="underline" href={`/poll/${selected.slug}`}>Open participant page</Link>
-      <section aria-labelledby="rehearsal-title" className="space-y-4">
-        <h2 id="rehearsal-title" className="text-xl font-bold">Rehearsals</h2>
-        <p>Use the link on the rehearsal card. The presentation QR only opens real deliveries.</p>
-        {rehearsalError ? <p role="alert">Couldn’t load rehearsals. Check that the rehearsal migration has been applied.</p> : (
-          <form action={manageSessionPoll}>
-            <input type="hidden" name="session" value={selected.slug} />
-            <button className={button} name="operation" value="create-rehearsal">Create rehearsal poll</button>
-          </form>
-        )}
-        {rehearsalCards}
-      </section>
       {cards.length ? cards : <p>No published deliveries for this session.</p>}
     </>
   );

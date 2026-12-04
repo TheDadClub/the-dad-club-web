@@ -3,11 +3,11 @@
 import { useActionState } from "react";
 import { submitPollVote, type PollState } from "./actions";
 
-export default function PollForm({ slug, room, rehearsal, pollId, question, options }: {
-  slug: string; room: number; rehearsal: boolean; pollId: string; question: string; options: readonly string[];
+export default function PollForm({ slug, room, pollId, question, options }: {
+  slug: string; room: number; pollId: string; question: string; options: readonly string[];
 }) {
   const [state, action, pending] = useActionState<PollState, FormData>(
-    submitPollVote.bind(null, slug, room, rehearsal, pollId), { status: "ready" },
+    submitPollVote.bind(null, slug, room, pollId), { status: "ready" },
   );
   if (state.status === "complete" || state.status === "closed") return <p role="status">{state.message}</p>;
 

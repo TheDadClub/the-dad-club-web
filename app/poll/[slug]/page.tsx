@@ -19,11 +19,10 @@ async function PollContent({ params, searchParams }: Props) {
 
   const query = await searchParams;
   if (query.room !== undefined && query.room !== "1" && query.room !== "2" && query.room !== "3") notFound();
-  if (query.rehearsal !== undefined && query.rehearsal !== "1") notFound();
+  if (query.rehearsal !== undefined) notFound();
   const room = Number(query.room ?? "1");
-  const rehearsal = query.rehearsal === "1";
   const { data: pollId, error } = await createAdminDatabase().rpc("resolve_session_poll_room", {
-    p_session_number: poll.sessionNumber, p_question_key: poll.key, p_room: room, p_rehearsal: rehearsal,
+    p_session_number: poll.sessionNumber, p_question_key: poll.key, p_room: room, p_rehearsal: false,
   });
 
   return (
@@ -31,9 +30,8 @@ async function PollContent({ params, searchParams }: Props) {
       <p className="font-bold uppercase tracking-wider">The Dad Club · Live poll</p>
       <h1 className="text-3xl font-black">{session.number === 4 ? "One Year In" : session.title}</h1>
       <p>Taking part is optional. We don’t ask for your name or email.</p>
-      {rehearsal && <p className="font-bold">Rehearsal · Room {room}</p>}
       {error ? <p role="alert">Voting is temporarily unavailable. Please reload to try again.</p> : typeof pollId === "string" ? (
-        <PollForm key={pollId} slug={slug} room={room} rehearsal={rehearsal} pollId={pollId} question={poll.question} options={poll.options} />
+        <PollForm key={pollId} slug={slug} room={room} pollId={pollId} question={poll.question} options={poll.options} />
       ) : <p role="status">Voting isn’t open right now. Reload when your facilitator opens it.</p>}
     </main>
   );

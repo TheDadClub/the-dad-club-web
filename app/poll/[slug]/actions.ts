@@ -8,7 +8,7 @@ import { getSessionPoll, pollIdPattern } from "../../../lib/sessionPolls";
 export type PollState = { status: "ready" | "retry" | "closed" | "complete"; message?: string };
 
 export async function submitPollVote(
-  slug: string, room: number, rehearsal: boolean, pollId: string,
+  slug: string, room: number, pollId: string,
   _previous: PollState, form: FormData,
 ): Promise<PollState> {
   const poll = getSessionPoll(slug);
@@ -20,7 +20,7 @@ export async function submitPollVote(
   try {
     const database = createAdminDatabase();
     const live = await database.rpc("resolve_session_poll_room", {
-      p_session_number: poll.sessionNumber, p_question_key: poll.key, p_room: room, p_rehearsal: rehearsal,
+      p_session_number: poll.sessionNumber, p_question_key: poll.key, p_room: room, p_rehearsal: false,
     });
     if (live.error) return retry;
     if (live.data !== pollId) return closed;

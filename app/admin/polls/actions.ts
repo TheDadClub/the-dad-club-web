@@ -16,14 +16,13 @@ export async function manageSessionPoll(form: FormData) {
   const action = form.get("operation");
   let ok = false;
 
-  if (action === "create-rehearsal") {
-    const result = await database.from("session_polls").insert({
-      rehearsal_session_number: selected.sessionNumber,
-      question_key: selected.key,
-      group_code: randomBytes(5).toString("hex"),
-    });
-    ok = !result.error;
-  } else if (typeof id === "string" && pollIdPattern.test(id)) {
+  if (typeof id === "string" && pollIdPattern.test(id)) {
+    if (action === "open" || action === "close" || action === "reveal") {
+      const { data, error } = await database.from("session_polls")
+        .select("id").eq("id", id).eq("question_key", selected.key)
+        .not("session_id", "is", null).maybeSingle();
+      if (error || !data) redirect(`${destination}&status=retry`);
+    }
     if (action === "create") {
       const { data, error } = await database.from("program_sessions")
         .select("id").eq("id", id).eq("session_number", selected.sessionNumber)
