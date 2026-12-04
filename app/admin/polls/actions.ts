@@ -17,7 +17,7 @@ export async function manageSessionPoll(form: FormData) {
   let ok = false;
 
   if (typeof id === "string" && pollIdPattern.test(id)) {
-    if (action === "open" || action === "close" || action === "reveal") {
+    if (action === "schedule" || action === "open" || action === "close" || action === "reveal") {
       const { data, error } = await database.from("session_polls")
         .select("id").eq("id", id).eq("question_key", selected.key)
         .not("session_id", "is", null).maybeSingle();
@@ -33,6 +33,14 @@ export async function manageSessionPoll(form: FormData) {
           group_code: randomBytes(5).toString("hex"),
         });
         ok = !result.error;
+      }
+    } else if (action === "schedule") {
+      const room = form.get("room");
+      if (room === "1" || room === "2" || room === "3") {
+        const result = await database.from("session_polls")
+          .update({ scheduled_room: Number(room) }).eq("id", id)
+          .eq("status", "draft").select("id").maybeSingle();
+        ok = !result.error && !!result.data;
       }
     } else if (action === "open") {
       const room = form.get("room");
