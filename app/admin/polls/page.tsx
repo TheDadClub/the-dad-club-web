@@ -61,7 +61,7 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
             <ul className="space-y-2">
               {beginningPoll.options.map((option, index) => <li key={option}>{option}: <strong>{snapshot.data[index]}</strong></li>)}
             </ul>
-          ) : <p>Results are hidden to protect the privacy of this group.</p>
+          ) : <p>Group results are hidden to protect participant privacy.</p>
         )}
       </section>
     );
@@ -81,7 +81,7 @@ async function PollControls({ searchParams }: { searchParams: SearchParams }) {
       {status === "updated" && <p role="status">Poll updated.</p>}
       {status === "occupied" && <p role="alert">That room already has a poll open. Close it first or use a different room and its matching link.</p>}
       {status === "retry" && <p role="alert">Couldn’t make that change. Check the current poll status and try again.</p>}
-      <p>Open voting when the group is ready. Closing is final. Results are only visible here after you reveal them and the privacy checks pass.</p>
+      <p>Open voting when the group is ready. Closing is final. Results are only visible here after you reveal them and the privacy checks pass. Only votes that opt in are included.</p>
       <Link className="underline" href="/poll/the-beginning">Open participant page</Link>
       <section aria-labelledby="rehearsal-title" className="space-y-4">
         <h2 id="rehearsal-title" className="text-xl font-bold">Rehearsals</h2>
