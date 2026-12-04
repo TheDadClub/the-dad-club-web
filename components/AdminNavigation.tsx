@@ -9,6 +9,7 @@ const sections = [
   { href: "/admin/members", label: "Members" },
   { href: "/admin/orders", label: "Orders" },
   { href: "/admin/sessions", label: "Sessions" },
+  { href: "/admin/polls", label: "Session polls" },
   { href: "/admin/bookings", label: "Bookings" },
   {
     href: "/admin/venues/outreach",
