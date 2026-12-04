@@ -38,7 +38,24 @@ export async function interactWithPoll(
         .eq("program_sessions.status", "published")
         .maybeSingle();
       if (error) throw error;
-      if (!data || data.status !== "open" || Date.parse(data.closes_at) <= Date.now()) {
+      let group = data ? { status: data.status, closes_at: data.closes_at } : null;
+
+      if (!group) {
+        const rehearsal = await database
+          .from("session_polls")
+          .select("status,closes_at")
+          .eq("group_code", code)
+          .eq("question_key", poll.key)
+          .eq("rehearsal_session_number", poll.sessionNumber)
+          .maybeSingle();
+        if (rehearsal.error) throw rehearsal.error;
+        group = rehearsal.data;
+      }
+
+      if (
+        !group || group.status !== "open" || !group.closes_at ||
+        !(Date.parse(group.closes_at) > Date.now())
+      ) {
         return unavailable;
       }
       if (!receipt || !/^[0-9a-f]{64}$/.test(receipt)) {
