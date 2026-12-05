@@ -174,9 +174,9 @@ export default function GiftRedemptionForm({
             </p>
 
             <p>
-              Your hat is dispatched within two business
-              days after successful redemption and receipt
-              of complete delivery details. Standard
+              If your hat is in stock, we dispatch it within two business
+              days of redemption and receipt of complete delivery details.
+              If it’s out of stock, we’ll ship it when stock returns. Standard
               Australian delivery is included; delivery
               takes additional time.
             </p>

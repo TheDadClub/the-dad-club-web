@@ -109,7 +109,7 @@ export function buildPurchaseConfirmationEmail(
         "Give this certificate and its code to the dad when you're ready. We have not contacted him. The certificate has no expiry date and can be redeemed once for the stated package.",
         "He can redeem using his own email address, with no additional redemption payment. He provides his own Australian delivery address for the included hat.",
         "After redemption, he chooses suitable available published session dates. Online and face-to-face sessions have the same package price. The gift does not reserve specific dates or places.",
-        "The included hat is dispatched within two business days after successful redemption and receipt of complete delivery details. Delivery takes additional time.",
+        "If in stock, the included hat is dispatched within two business days after successful redemption and receipt of complete delivery details. Otherwise, it ships when stock returns. Delivery takes additional time.",
       ]
     : isHat
       ? [
@@ -121,7 +121,7 @@ export function buildPurchaseConfirmationEmail(
           "Sign in using the email address you supplied for this purchase. We'll send you a verification code.",
           "Choose suitable published dates in your member area, subject to available places. You can choose online or face-to-face sessions.",
           "Your purchase does not reserve specific dates. You will receive a separate confirmation for each session you book.",
-          "Your included hat is dispatched within two business days of purchase after successful payment and receipt of complete delivery details. It will be sent to the Australian delivery address supplied at checkout. Delivery takes additional time.",
+          details.capPreorder ? `Your included cap is on pre-order. ${capPreorderDispatch}` : "Your included hat is dispatched within two business days of purchase after successful payment and receipt of complete delivery details. It will be sent to the Australian delivery address supplied at checkout. Delivery takes additional time.",
         ];
 
   instructions.push(

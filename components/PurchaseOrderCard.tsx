@@ -3,6 +3,8 @@ import OrderDispatchForm from "./OrderDispatchForm";
 import OrderRefundReviewForm from "./OrderRefundReviewForm";
 import { displaySessionDate } from "../lib/programSessions";
 
+type CapStockClaim = { allocated: boolean; queued_at: string | null };
+
 export type PurchaseOrder = {
   id: string;
   created_at: string;
@@ -23,6 +25,7 @@ export type PurchaseOrder = {
   fulfilled_at: string | null;
   member_id: string | null;
   hat_status: string;
+  cap_stock_claims?: CapStockClaim | CapStockClaim[] | null;
   hat_dispatched_at: string | null;
   hat_tracking_reference: string | null;
   shipping_details: unknown;
@@ -153,7 +156,11 @@ export default function PurchaseOrderCard({
     Date.parse(order.refund_reviewed_at ?? "") >=
       Date.parse(order.refund_updated_at ?? "");
 
+  const capClaim = Array.isArray(order.cap_stock_claims) ? order.cap_stock_claims[0] : order.cap_stock_claims;
+  const waitingForCap = capClaim?.allocated === false && Boolean(capClaim.queued_at);
+
   const canDispatch =
+    !waitingForCap &&
     order.status === "fulfilled" &&
     !order.refund_review_required &&
     order.hat_status === "ready" &&
@@ -310,7 +317,7 @@ export default function PurchaseOrderCard({
 
         <div>
           <h3 className="text-sm font-extrabold">Hat</h3>
-          <p className="mt-2 text-sm">{hatLabel}</p>
+          <p className="mt-2 text-sm">{waitingForCap && order.hat_status === "ready" ? "Waiting for stock" : hatLabel}</p>
 
           {order.hat_dispatched_at && (
             <p className="mt-1 text-sm text-[#52645A]">

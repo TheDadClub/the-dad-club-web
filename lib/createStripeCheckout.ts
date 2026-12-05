@@ -155,7 +155,7 @@ export async function createStripeCheckout(
   }
 
   const orderId = randomUUID();
-  const capPreorder = details.purchaseKind === "hat" && isCapPreorder();
+  const fallbackPreorder = details.purchaseKind === "hat" && isCapPreorder();
 
   const { error: orderError } = await database
     .from("purchase_orders")
@@ -175,13 +175,26 @@ export async function createStripeCheckout(
         version: purchaseTermsVersion,
         lastUpdated: purchaseTermsUpdated,
         sections: purchaseTermsSections,
-        ...(capPreorder ? { cap_preorder: true, cap_dispatch: capPreorderDispatch } : {}),
+        ...(fallbackPreorder && environment !== "live" ? { cap_preorder: true } : {}),
       },
     });
 
   if (orderError) {
     console.error("Checkout order creation failed.");
     throw new CheckoutError("unavailable");
+  }
+
+  const { data: inventory, error: inventoryError } = await database.rpc("get_cap_stock");
+  const { data: savedOrder, error: savedOrderError } = await database.from("purchase_orders")
+    .select("terms_snapshot").eq("id", orderId).single();
+  if (inventoryError || savedOrderError) throw new CheckoutError("unavailable");
+  const capPreorder = savedOrder?.terms_snapshot?.cap_preorder === true ||
+    ((!inventory || environment !== "live") && fallbackPreorder);
+  if (capPreorder && savedOrder?.terms_snapshot?.cap_preorder !== true) {
+    const { error } = await database.from("purchase_orders").update({
+      terms_snapshot: { ...savedOrder?.terms_snapshot, cap_preorder: true },
+    }).eq("id", orderId);
+    if (error) throw new CheckoutError("unavailable");
   }
 
   try {
@@ -203,7 +216,7 @@ export async function createStripeCheckout(
         allow_promotion_codes: false,
         billing_address_collection: "auto",
         ...(capPreorder ? {
-          custom_text: { submit: { message: `Cap pre-order. ${capPreorderDispatch}` } },
+          custom_text: { submit: { message: `${details.purchaseKind === "hat" ? "Cap pre-order." : "The cap included in your package is on pre-order."} ${capPreorderDispatch}` } },
         } : {}),
 
         // Gift hat delivery is arranged at redemption.

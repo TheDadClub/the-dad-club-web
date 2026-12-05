@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
-import { isCapPreorder } from "../../lib/capDispatch";
+import { isCapPreorderForSale } from "../../lib/capInventory";
 import PurchaseForm from "../../components/PurchaseForm";
 import {
   isStripeCheckoutEnabled,
@@ -88,7 +88,7 @@ async function PurchaseContent({
           enabled={isStripeCheckoutEnabled()}
           status={status}
           prices={prices}
-          capPreorder={isCapPreorder()}
+          capPreorder={await isCapPreorderForSale()}
           initialProduct={initialProduct}
           initialKind={initialKind}
         />

@@ -1,4 +1,4 @@
-export const purchaseTermsVersion = "2026-12-05";
+export const purchaseTermsVersion = "2026-12-05-cap-stock";
 export const purchaseTermsUpdated = "5 December 2026";
 
 export const purchaseTermsSections = [
@@ -73,9 +73,9 @@ export const purchaseTermsSections = [
     title: "Hat dispatch and delivery",
     paragraphs: [
       "Standard delivery within Australia is included for standalone hats and hats included in program packages.",
-      "For an in-stock standalone hat or a package purchased for yourself, we dispatch the hat within two business days of purchase after successful payment and receipt of complete delivery details.",
-      "For a standalone hat marked as a pre-order, we ship as soon as stock returns. The restock timeframe shown before payment is an estimate, and delivery takes additional time.",
-      "For a gift package, we dispatch the hat within two business days after successful redemption and receipt of the recipient's complete delivery details.",
+      "For an in-stock hat bought on its own or included in a package purchased for yourself, we dispatch the hat within two business days of purchase after successful payment and receipt of complete delivery details.",
+      "For a hat on pre-order or awaiting stock, we ship as soon as stock returns. The restock timeframe shown before payment is an estimate, and delivery takes additional time.",
+      "For a gift package, we allocate a hat at redemption. If stock is available, we dispatch within two business days after successful redemption and receipt of the recipient's complete delivery details. Otherwise, we dispatch when stock returns.",
       "Business days are Monday to Friday, excluding public holidays in South Australia. Dispatch means handing the parcel to the delivery provider; it does not mean delivery within two business days.",
       "Delivery times depend on the destination and delivery provider. Contact us if your parcel is delayed, missing or arrives damaged so we can investigate and arrange an appropriate remedy.",
       "Please provide an accurate Australian delivery address and contact us promptly about corrections. An address change may not be possible after dispatch. Any proposed additional cost for redelivery will be explained before you agree to it.",

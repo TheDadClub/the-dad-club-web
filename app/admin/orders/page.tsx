@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import CapStockPanel from "../../../components/CapStockPanel";
 import PurchaseOrders, {
   type OrderSearchParams,
 } from "../../../components/PurchaseOrders";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function OrdersPage({
   searchParams,
 }: {
-  searchParams: OrderSearchParams;
+  searchParams: OrderSearchParams & Promise<{ capStock?: string | string[] }>;
 }) {
   return (
     <Suspense
@@ -27,7 +28,12 @@ export default function OrdersPage({
         </main>
       }
     >
+      <StockPanel searchParams={searchParams} />
       <PurchaseOrders searchParams={searchParams} />
     </Suspense>
   );
+}
+
+async function StockPanel({ searchParams }: { searchParams: Promise<{ capStock?: string | string[] }> }) {
+  return <CapStockPanel result={(await searchParams).capStock} />;
 }

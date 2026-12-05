@@ -232,11 +232,13 @@ export default function PurchaseForm({
                 <p className={isProgram ? "mt-3" : ""}>
                   {product === "hat"
                     ? (capPreorder ? capPreorderDispatch : capInStockDispatch)
+                    : capPreorder && !isGift
+                    ? `Your included cap is on pre-order. ${capPreorderDispatch}`
                     : isGift
-                    ? "The included hat is dispatched within two business days after gift redemption and receipt of delivery details."
+                    ? "If in stock, the included hat is dispatched within two business days after gift redemption and receipt of delivery details. Otherwise, it ships when stock returns."
                     : "Your hat is dispatched within two business days of purchase after successful payment and receipt of complete delivery details."}
                   {" "}Standard Australian delivery is included.
-                  {isProgram && " Delivery takes additional time."}
+                  {isProgram && (!capPreorder || isGift) && " Delivery takes additional time."}
                 </p>
               </div>
 

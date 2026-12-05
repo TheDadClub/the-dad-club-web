@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
-import { capInStockDispatch, capPreorderDispatch, isCapPreorder } from "../../lib/capDispatch";
+import { capInStockDispatch, capPreorderDispatch } from "../../lib/capDispatch";
+import { isCapPreorderForSale } from "../../lib/capInventory";
 import { purchasePackages } from "../../lib/stripe";
 
 export const metadata: Metadata = {
@@ -50,7 +52,11 @@ const hatPrice = new Intl.NumberFormat("en-AU", {
 }).format(purchasePackages.hat.amount / 100);
 
 export default function HatPage() {
-  const preorder = isCapPreorder();
+  return <Suspense fallback={<main className="p-8">Loading cap availability…</main>}><HatContent /></Suspense>;
+}
+
+async function HatContent() {
+  const preorder = await isCapPreorderForSale();
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#F4F0E5] text-[#173A2C]">
       <SiteHeader />

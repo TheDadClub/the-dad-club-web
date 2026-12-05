@@ -64,7 +64,7 @@ const selectClass =
   "mt-2 w-full rounded-xl border border-[#173A2C]/20 bg-[#FBF8F0] px-4 py-3 text-sm";
 
 const orderFields =
-  "id, created_at, stripe_environment, package_code, purchase_kind, purchaser_name, purchaser_email, expected_amount, paid_amount, refunded_amount, refund_review_required, refund_updated_at, refund_resolution, refund_reviewed_at, status, paid_at, fulfilled_at, member_id, hat_status, hat_dispatched_at, hat_tracking_reference, shipping_details, review_code, stripe_checkout_session_id, stripe_payment_intent_id";
+  "id, created_at, stripe_environment, package_code, purchase_kind, purchaser_name, purchaser_email, expected_amount, paid_amount, refunded_amount, refund_review_required, refund_updated_at, refund_resolution, refund_reviewed_at, status, paid_at, fulfilled_at, member_id, hat_status, hat_dispatched_at, hat_tracking_reference, shipping_details, review_code, stripe_checkout_session_id, stripe_payment_intent_id, cap_stock_claims(allocated,queued_at)";
 
 function scalar(value: string | string[] | undefined) {
   return typeof value === "string" ? value : "";
