@@ -32,8 +32,9 @@ export default function PresenterResults({ slug, room }: { slug: string; room: n
     </>;
   }
   const messages = {
+    signin: "Sign in to the facilitator area in this browser, then reopen the PowerPoint link.",
     invalid: "This presenter link is invalid. Copy the permanent link for this session and room from Admin → Polls.",
-    unavailable: "No poll is open for this session and room.",
+    unavailable: "No poll is available for this session and room. Check that voting is open and you’re assigned to this delivery.",
     error: "The results couldn’t load. Check your connection and reload this window.",
   };
   return <p role="status" className="text-xl">{result ? messages[result.status] : "Opening poll results…"}</p>;

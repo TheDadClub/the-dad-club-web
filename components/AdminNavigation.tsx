@@ -24,6 +24,7 @@ const sections = [
     href: "/admin/facilitators",
     label: "Facilitator applications",
   },
+  { href: "/admin/facilitator-workspace", label: "Facilitator workspace" },
   {
     href: "/admin/emails",
     label: "Email Health",
