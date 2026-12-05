@@ -1,5 +1,7 @@
 import "server-only";
 
+import { capInStockDispatch, capPreorderDispatch } from "./capDispatch";
+
 import {
   purchasePackages,
   type PurchasePackage,
@@ -12,6 +14,7 @@ type PurchaseConfirmationDetails = {
   name: string;
   packageCode: PurchasePackage;
   purchaseKind: PurchaseKind;
+  capPreorder?: boolean;
   giftCode: string | null;
   siteUrl: string;
 };
@@ -111,7 +114,7 @@ export function buildPurchaseConfirmationEmail(
     : isHat
       ? [
           "Your hat will be sent to the Australian delivery address supplied at checkout.",
-          "We dispatch within two business days of purchase after successful payment and receipt of complete delivery details. Delivery takes additional time.",
+          details.capPreorder ? `This is a cap pre-order. ${capPreorderDispatch}` : capInStockDispatch,
           "This purchase is for the hat only and does not include program membership or session bookings.",
         ]
       : [

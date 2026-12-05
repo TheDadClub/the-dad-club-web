@@ -1,5 +1,7 @@
 import "server-only";
 
+import { capPreorderDispatch, isCapPreorder } from "./capDispatch";
+
 import { randomUUID } from "node:crypto";
 import { createAdminDatabase } from "./admin";
 import {
@@ -153,6 +155,7 @@ export async function createStripeCheckout(
   }
 
   const orderId = randomUUID();
+  const capPreorder = details.purchaseKind === "hat" && isCapPreorder();
 
   const { error: orderError } = await database
     .from("purchase_orders")
@@ -172,6 +175,7 @@ export async function createStripeCheckout(
         version: purchaseTermsVersion,
         lastUpdated: purchaseTermsUpdated,
         sections: purchaseTermsSections,
+        ...(capPreorder ? { cap_preorder: true, cap_dispatch: capPreorderDispatch } : {}),
       },
     });
 
@@ -198,6 +202,9 @@ export async function createStripeCheckout(
         },
         allow_promotion_codes: false,
         billing_address_collection: "auto",
+        ...(capPreorder ? {
+          custom_text: { submit: { message: `Cap pre-order. ${capPreorderDispatch}` } },
+        } : {}),
 
         // Gift hat delivery is arranged at redemption.
         // Self-purchases and standalone hats collect it now.

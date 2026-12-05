@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
+import { capInStockDispatch, capPreorderDispatch, isCapPreorder } from "../../lib/capDispatch";
 import { purchasePackages } from "../../lib/stripe";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ const hatPrice = new Intl.NumberFormat("en-AU", {
 }).format(purchasePackages.hat.amount / 100);
 
 export default function HatPage() {
+  const preorder = isCapPreorder();
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#F4F0E5] text-[#173A2C]">
       <SiteHeader />
@@ -89,13 +91,13 @@ export default function HatPage() {
                 href="/purchase?product=hat#purchase-form"
                 className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-[#173A2C] px-6 py-4 text-sm font-extrabold text-[#F4F0E5] transition hover:bg-[#245540] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C96632]"
               >
-                BUY THE HAT →
+                {preorder ? "PRE-ORDER THE CAP →" : "BUY THE CAP →"}
               </Link>
             </div>
 
             <div className="mt-6 border-t border-[#173A2C]/15 pt-5">
               <p className="text-xs font-extrabold tracking-[0.14em] text-[#C96632]">
-                DELIVERY
+                {preorder ? "PRE-SALE · AWAITING STOCK" : "DELIVERY"}
               </p>
 
               <p className="mt-3 text-sm leading-relaxed text-[#52645A]">
@@ -103,10 +105,7 @@ export default function HatPage() {
               </p>
 
               <p className="mt-3 text-sm leading-relaxed text-[#52645A]">
-                Hats will be dispatched
-                within two business days of purchase after
-                successful payment and receipt of complete
-                delivery details. Delivery takes additional time.
+                {preorder ? capPreorderDispatch : capInStockDispatch}
               </p>
             </div>
 

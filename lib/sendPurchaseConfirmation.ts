@@ -131,7 +131,7 @@ export async function sendPurchaseConfirmation(
     const { data: order, error: orderError } = await database
       .from("purchase_orders")
       .select(
-        "id, status, stripe_environment, package_code, purchase_kind, purchaser_name, purchaser_email, member_id, refunded_amount",
+        "id, status, stripe_environment, package_code, purchase_kind, purchaser_name, purchaser_email, member_id, refunded_amount, terms_snapshot",
       )
       .eq("id", orderId)
       .maybeSingle();
@@ -237,6 +237,7 @@ export async function sendPurchaseConfirmation(
             : order.purchase_kind === "gift"
               ? "gift"
               : "hat",
+        capPreorder: order.terms_snapshot?.cap_preorder === true,
         giftCode,
         siteUrl: emailSiteUrl(),
       },

@@ -1,5 +1,5 @@
-export const purchaseTermsVersion = "2026-11-14";
-export const purchaseTermsUpdated = "14 November 2026";
+export const purchaseTermsVersion = "2026-12-05";
+export const purchaseTermsUpdated = "5 December 2026";
 
 export const purchaseTermsSections = [
   {
@@ -73,7 +73,8 @@ export const purchaseTermsSections = [
     title: "Hat dispatch and delivery",
     paragraphs: [
       "Standard delivery within Australia is included for standalone hats and hats included in program packages.",
-      "For a standalone hat or a package purchased for yourself, we dispatch the hat within two business days of purchase after successful payment and receipt of complete delivery details.",
+      "For an in-stock standalone hat or a package purchased for yourself, we dispatch the hat within two business days of purchase after successful payment and receipt of complete delivery details.",
+      "For a standalone hat marked as a pre-order, we ship as soon as stock returns. The restock timeframe shown before payment is an estimate, and delivery takes additional time.",
       "For a gift package, we dispatch the hat within two business days after successful redemption and receipt of the recipient's complete delivery details.",
       "Business days are Monday to Friday, excluding public holidays in South Australia. Dispatch means handing the parcel to the delivery provider; it does not mean delivery within two business days.",
       "Delivery times depend on the destination and delivery provider. Contact us if your parcel is delayed, missing or arrives damaged so we can investigate and arrange an appropriate remedy.",

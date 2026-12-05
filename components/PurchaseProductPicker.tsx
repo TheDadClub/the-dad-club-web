@@ -66,9 +66,11 @@ export default function PurchaseProductPicker({
   selected,
   prices,
   onSelect,
+  capPreorder,
 }: {
   selected: PurchaseProduct | null;
   prices: PurchasePrices;
+  capPreorder: boolean;
   onSelect: (product: PurchaseProduct) => void;
 }) {
   return (
@@ -102,7 +104,7 @@ export default function PurchaseProductPicker({
               }`}
             >
               <span className="text-xs font-extrabold tracking-[0.16em] text-[#C96632]">
-                {offer.label}
+                {offer.code === "hat" && capPreorder ? "PRE-SALE" : offer.label}
               </span>
 
               <span className="mt-4 text-2xl font-black leading-tight tracking-tight">

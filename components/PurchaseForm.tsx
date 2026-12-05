@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { capInStockDispatch, capPreorderDispatch } from "../lib/capDispatch";
 import { purchaseTermsVersion } from "../lib/purchaseTerms";
 import PurchaseProductPicker, {
   type PurchasePrices,
@@ -34,12 +35,14 @@ export default function PurchaseForm({
   enabled,
   status,
   prices,
+  capPreorder,
   initialProduct = null,
   initialKind = "self",
 }: {
   enabled: boolean;
   status?: string;
   prices: PurchasePrices;
+  capPreorder: boolean;
   initialProduct?: PurchaseProduct | null;
   initialKind?: "self" | "gift";
 }) {
@@ -109,6 +112,7 @@ export default function PurchaseForm({
       <PurchaseProductPicker
         selected={product}
         prices={prices}
+        capPreorder={capPreorder}
         onSelect={setProduct}
       />
 
@@ -226,11 +230,13 @@ export default function PurchaseForm({
                 )}
 
                 <p className={isProgram ? "mt-3" : ""}>
-                  {isGift
+                  {product === "hat"
+                    ? (capPreorder ? capPreorderDispatch : capInStockDispatch)
+                    : isGift
                     ? "The included hat is dispatched within two business days after gift redemption and receipt of delivery details."
                     : "Your hat is dispatched within two business days of purchase after successful payment and receipt of complete delivery details."}
                   {" "}Standard Australian delivery is included.
-                  Delivery takes additional time.
+                  {isProgram && " Delivery takes additional time."}
                 </p>
               </div>
 
@@ -386,7 +392,9 @@ export default function PurchaseForm({
                 type="submit"
                 className="w-full rounded-full bg-[#173A2C] px-6 py-4 text-sm font-extrabold text-[#F4F0E5] transition hover:bg-[#245540] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C96632]"
               >
-                CONTINUE TO SECURE CHECKOUT →
+                {product === "hat" && capPreorder
+                  ? "CONTINUE TO PRE-ORDER CHECKOUT →"
+                  : "CONTINUE TO SECURE CHECKOUT →"}
               </button>
             </form>
           )}
