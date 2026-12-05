@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { loadTraining } from "../../lib/trainingServer";
 import { displaySessionDate } from "../../lib/programSessions";
 import { duration, requireFacilitator, workLabels } from "../../lib/facilitatorPortal";
 import { facilitatorSignOut, saveTime, updatePaymentProfile } from "./actions";
@@ -45,6 +46,7 @@ async function Workspace({ searchParams }: {searchParams: Params}) {
     sheets=result.data;
   }
   const editable = sheets.find(s=>s.status==="draft"||s.status==="returned");
+  const training = view==="training" ? await loadTraining(database,user.id) : null;
   const awaiting = sheets.some(s=>s.status==="submitted");
 
   return <div className="min-h-screen bg-[#F4F0E5] text-[#173A2C] lg:grid lg:grid-cols-[240px_1fr]">
@@ -66,7 +68,7 @@ async function Workspace({ searchParams }: {searchParams: Params}) {
           {next?<><h2 className="mt-2 text-3xl font-black">{titles[next.session_number-1]}</h2><p>{displaySessionDate(next.starts_at)} · {next.venue_name}</p><Link className="mt-3 inline-block rounded-full bg-[#F4F0E5] px-5 py-2 font-bold text-[#173A2C]" href="?view=sessions">Open my sessions</Link></>:
           <p className="mt-2">{profile.cleared_to_deliver?"No upcoming assignments yet.":"Your sessions will appear after sign-off and assignment."}</p>}
         </section>
-        <div className="grid gap-4 md:grid-cols-2"><section className={card}><h2 className="text-2xl font-black">Training</h2><p className="my-2">See the training pathway and your sign-off status.</p><Link className={button} href="?view=training">Open training</Link></section>
+        <div className="grid gap-4 md:grid-cols-2"><section className={card}><h2 className="text-2xl font-black">Training</h2><p className="my-2">See the training pathway and your sign-off status.</p><Link className={button} href="/facilitator/training" prefetch={false}>Open training</Link></section>
         <section className={card}><h2 className="text-2xl font-black">Hours and pay</h2><p className="my-2">Log paid training, preparation and delivery.</p><Link className={button} href="?view=timesheets">Open timesheets</Link></section></div>
       </>}
       {view==="sessions"&&<>
@@ -86,8 +88,11 @@ async function Workspace({ searchParams }: {searchParams: Params}) {
           </article>;
         })}
       </>}
-      {view==="training"&&<section className={card}><p className="mb-3 font-bold">{profile.cleared_to_deliver?"Signed off for delivery":"Trainer sign-off pending"}</p><p className="mb-4">Plan for three paid hours and use a laptop. The course materials will appear here once they’re ready.</p>
-        <ol className="divide-y divide-[#173A2C]/15">{sections.map(([name,mins])=><li key={name} className="flex justify-between gap-3 py-3"><span>{name}</span><span className="shrink-0">{mins} min</span></li>)}</ol></section>}
+      {view==="training"&&<section className={card}><p className="mb-3 font-bold">{profile.cleared_to_deliver?"Signed off for delivery":"Trainer sign-off pending"}</p><p className="mb-4">Plan for three paid hours and use a laptop. Your progress and answers are saved to your facilitator account.</p>
+        {training?.review&&<div className="my-3 rounded-xl bg-[#E8EBDD] p-3">
+          <p className="font-bold">{training.review.status==="awaiting_review"?"Recording awaiting review":training.review.status==="rerecord"?"Another recording requested":"Recording approved"}</p>
+          {training.review.feedback&&<p className="whitespace-pre-wrap break-words">{training.review.feedback}</p>}
+        </div>}<Link className={button} href="/facilitator/training" prefetch={false}>Start or resume training</Link><ol className="mt-3 divide-y divide-[#173A2C]/15">{sections.map(([name,mins])=><li key={name} className="flex justify-between gap-3 py-3"><span>{name}</span><span className="shrink-0">{mins} min</span></li>)}</ol></section>}
       {view==="resources"&&<section className={card}><h2 className="text-2xl font-black">Delivery resources</h2><p className="my-2">Use your Dad Club SharePoint access to open the approved guides.</p><ul className="space-y-2">{titles.map((title,i)=><li key={title}><a className="underline" href={sharepoint(`Session 0${i+1} — ${title}`,"02 — Facilitator Guides")}>{title} · facilitator guides</a></li>)}</ul></section>}
       {view==="profile"&&<section className={card}><h2 className="text-2xl font-black">Payment setup</h2><p className="my-3">{profile.payment_setup_complete?"Setup complete":"Setup not yet confirmed"}. Bank and tax details are handled separately.</p>
         <form action={updatePaymentProfile} className="grid max-w-lg gap-3">

@@ -1,0 +1,666 @@
+{
+  "sections": [
+    {
+      "title": "Set the tone",
+      "minutes": 20
+    },
+    {
+      "title": "Know the five sessions",
+      "minutes": 35
+    },
+    {
+      "title": "Listen and share airtime",
+      "minutes": 25
+    },
+    {
+      "title": "Explain activities and adapt examples",
+      "minutes": 25
+    },
+    {
+      "title": "Boundaries, safeguarding and referral",
+      "minutes": 30
+    },
+    {
+      "title": "Run the night",
+      "minutes": 15
+    },
+    {
+      "title": "Prepare and record",
+      "minutes": 30
+    }
+  ],
+  "units": [
+    [
+      {
+        "type": "reading",
+        "title": "Before anyone says a word",
+        "prompt": null,
+        "id": "s0-screen0",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Sit alongside the dads",
+        "prompt": null,
+        "id": "s0-screen1",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Make it easy to join in",
+        "prompt": null,
+        "id": "s0-screen2",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Explain privacy in plain language",
+        "prompt": null,
+        "id": "s0-screen3",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "A welcome in your own words",
+        "prompt": null,
+        "id": "s0-screen4",
+        "options": null
+      },
+      {
+        "type": "check",
+        "title": "A dad says he’d rather listen. What would you say?",
+        "prompt": "A dad says he’d rather listen. What would you say?",
+        "id": "s0-q0",
+        "options": [
+          "“Tell us why you’re passing.”",
+          "“Of course. You’re welcome to listen.”",
+          "“Everyone should try one answer.”"
+        ]
+      },
+      {
+        "type": "check",
+        "title": "A dad asks you to tell him what parenting decision to make.",
+        "prompt": "A dad asks you to tell him what parenting decision to make.",
+        "id": "s0-q1",
+        "options": [
+          "Give him a rule from your experience.",
+          "Move on without acknowledging the question.",
+          "Acknowledge it and ask what options would fit his situation."
+        ]
+      },
+      {
+        "type": "practice",
+        "title": "Rehearse your welcome",
+        "prompt": null,
+        "id": "s0-screen7",
+        "options": null
+      }
+    ],
+    [
+      {
+        "type": "reading",
+        "title": "The Beginning",
+        "prompt": null,
+        "id": "s1-screen0",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Work an example · The Beginning",
+        "prompt": null,
+        "id": "s1-screen1",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Getting Ready",
+        "prompt": null,
+        "id": "s1-screen2",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Work an example · Getting Ready",
+        "prompt": null,
+        "id": "s1-screen3",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Finding Your Feet",
+        "prompt": null,
+        "id": "s1-screen4",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Work an example · Finding Your Feet",
+        "prompt": null,
+        "id": "s1-screen5",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "One Year In",
+        "prompt": null,
+        "id": "s1-screen6",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Work an example · One Year In",
+        "prompt": null,
+        "id": "s1-screen7",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "The Next Chapter",
+        "prompt": null,
+        "id": "s1-screen8",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Work an example · The Next Chapter",
+        "prompt": null,
+        "id": "s1-screen9",
+        "options": null
+      },
+      {
+        "type": "check",
+        "title": "A dad says he wants to be dependable. What fits The Beginning?",
+        "prompt": "A dad says he wants to be dependable. What fits The Beginning?",
+        "id": "s1-q0",
+        "options": [
+          "Ask him to pick one small action that expresses the value.",
+          "Give him a list of qualities to adopt.",
+          "Ask him to settle his whole parenting plan."
+        ]
+      },
+      {
+        "type": "check",
+        "title": "Where does discussing a backup arrangement fit in Getting Ready?",
+        "prompt": "Where does discussing a backup arrangement fit in Getting Ready?",
+        "id": "s1-q1",
+        "options": [
+          "Accept",
+          "Influence",
+          "Control"
+        ]
+      },
+      {
+        "type": "check",
+        "title": "Which prompt fits the Stress Bucket?",
+        "prompt": "Which prompt fits the Stress Bucket?",
+        "id": "s1-q2",
+        "options": [
+          "“How can you fix all of it?”",
+          "“Who’s managing better than you?”",
+          "“What could ease one pressure this week?”"
+        ]
+      },
+      {
+        "type": "check",
+        "title": "What shows ownership of the bag?",
+        "prompt": "What shows ownership of the bag?",
+        "id": "s1-q3",
+        "options": [
+          "Packing it when reminded.",
+          "Noticing what is missing, packing and replacing it.",
+          "Choosing who gets the credit."
+        ]
+      },
+      {
+        "type": "check",
+        "title": "What fits Regulate. Connect. Guide.?",
+        "prompt": "What fits Regulate. Connect. Guide.?",
+        "id": "s1-q4",
+        "options": [
+          "Steady yourself, acknowledge the feeling and give a clear next step.",
+          "Explain the full reason for the rule while emotions are high.",
+          "Ask the toddler to decide whether it is time to leave."
+        ]
+      }
+    ],
+    [
+      {
+        "type": "reading",
+        "title": "Ask, wait, listen",
+        "prompt": null,
+        "id": "s2-screen0",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "When an idea gets challenged",
+        "prompt": null,
+        "id": "s2-screen1",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "When advice arrives too soon",
+        "prompt": null,
+        "id": "s2-screen2",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "When the room is quiet",
+        "prompt": null,
+        "id": "s2-screen3",
+        "options": null
+      },
+      {
+        "type": "check",
+        "title": "Sam says shift work makes nights hard to plan. Which response shows you listened?",
+        "prompt": "Sam says shift work makes nights hard to plan. Which response shows you listened?",
+        "id": "s2-q0",
+        "options": [
+          "“Let’s hear Jamie’s routine first.”",
+          "“The changing shifts sound like the tricky bit. Have I got that right?”",
+          "“Have you asked for a fixed roster?”"
+        ]
+      },
+      {
+        "type": "check",
+        "title": "Nobody answers a broad question. What can you try?",
+        "prompt": "Nobody answers a broad question. What can you try?",
+        "id": "s2-q1",
+        "options": [
+          "Wait briefly, offer an example and narrow the question.",
+          "Call on the quietest dad immediately.",
+          "Fill the silence with your whole story."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "Advice takes over",
+        "prompt": "What would you say next?",
+        "id": "s2-screen6",
+        "options": [
+          "Ask Sam what feels hardest to plan for, then invite another take.",
+          "Ask Jamie to share his routine with the group.",
+          "Move the group straight to the planning checklist."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "Advice takes over",
+        "prompt": "What would you ask first?",
+        "id": "s2-screen7",
+        "options": [
+          "“What’s one part of the week you can plan for?”",
+          "“Which night will you commit to?”",
+          "“Can you rearrange your roster?”"
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "Advice takes over",
+        "prompt": "How would you share the airtime?",
+        "id": "s2-screen8",
+        "options": [
+          "“Great, can you walk us through every step?”",
+          "“Let’s move on from routines altogether.”",
+          "“Thanks, Jamie. Let’s pause there. Sam, what might fit with your shifts?”"
+        ]
+      },
+      {
+        "type": "written",
+        "title": "Advice takes over",
+        "prompt": "What would you say to Alex and the group?",
+        "id": "s2-screen9",
+        "options": [
+          "Ask Sam what feels hardest to plan for, then invite another take.",
+          "Ask Jamie to share his routine with the group.",
+          "Move the group straight to the planning checklist."
+        ]
+      }
+    ],
+    [
+      {
+        "type": "reading",
+        "title": "Give people enough to start",
+        "prompt": null,
+        "id": "s3-screen0",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Shorten the explanation",
+        "prompt": null,
+        "id": "s3-screen1",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Make the Stress Bucket concrete",
+        "prompt": null,
+        "id": "s3-screen2",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Adapt a whole-job example",
+        "prompt": null,
+        "id": "s3-screen3",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Bring the activity to a close",
+        "prompt": null,
+        "id": "s3-screen4",
+        "options": null
+      },
+      {
+        "type": "check",
+        "title": "Which introduction gives dads enough to start?",
+        "prompt": "Which introduction gives dads enough to start?",
+        "id": "s3-q0",
+        "options": [
+          "A list of every example in the guide.",
+          "One purpose, one example and one clear first instruction.",
+          "A request to read the full worksheet before you explain it."
+        ]
+      },
+      {
+        "type": "check",
+        "title": "How can you adapt Who Owns the Job? for someone parenting across homes?",
+        "prompt": "How can you adapt Who Owns the Job? for someone parenting across homes?",
+        "id": "s3-q1",
+        "options": [
+          "Keep the activity and invite a task that fits his time with the child.",
+          "Replace the activity with a general discussion about relationships.",
+          "Ask him to use a shared-household example anyway."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "The room goes quiet",
+        "prompt": "What would you say next?",
+        "id": "s3-screen7",
+        "options": [
+          "Give them a few seconds, then offer a fictional example and a smaller question.",
+          "Go around the table and require everyone to name one stressor.",
+          "Talk through your own week in detail to fill the silence."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "The room goes quiet",
+        "prompt": "How would you respond?",
+        "id": "s3-screen8",
+        "options": [
+          "“Could you at least read one line?”",
+          "“Absolutely. You can keep it private.”",
+          "“It’s probably best to skip the whole exercise.”"
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "The room goes quiet",
+        "prompt": "How would you narrow the question?",
+        "id": "s3-screen9",
+        "options": [
+          "Ask him to make a complete plan for his week.",
+          "Suggest he follow another dad’s routine.",
+          "Ask what might take a little pressure off and who could help."
+        ]
+      },
+      {
+        "type": "written",
+        "title": "The room goes quiet",
+        "prompt": "Explain the task in plain language and offer another way to take part.",
+        "id": "s3-screen10",
+        "options": [
+          "Give them a few seconds, then offer a fictional example and a smaller question.",
+          "Go around the table and require everyone to name one stressor.",
+          "Talk through your own week in detail to fill the silence."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "Two very different households",
+        "prompt": "What would you say next?",
+        "id": "s3-screen11",
+        "options": [
+          "Acknowledge both examples and ask what ownership could look like in either household.",
+          "Explain that every household should divide the work in the same way.",
+          "Drop the activity when Alex says it doesn’t fit."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "Two very different households",
+        "prompt": "How would you build on this?",
+        "id": "s3-screen12",
+        "options": [
+          "Ask what Alex would notice, do and follow up in that example.",
+          "Ask Alex to arrange the same routine in both homes.",
+          "Move to a household with a shared address."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "Two very different households",
+        "prompt": "How would you handle the difference?",
+        "id": "s3-screen13",
+        "options": [
+          "Tell Jamie he has missed the point.",
+          "Acknowledge it works for him and ask who keeps track when things get busy.",
+          "Ask everyone to vote on whose approach is right."
+        ]
+      },
+      {
+        "type": "written",
+        "title": "Two very different households",
+        "prompt": "Explain it in your own words with one everyday example, then ask an open question.",
+        "id": "s3-screen14",
+        "options": [
+          "Acknowledge both examples and ask what ownership could look like in either household.",
+          "Explain that every household should divide the work in the same way.",
+          "Drop the activity when Alex says it doesn’t fit."
+        ]
+      }
+    ],
+    [
+      {
+        "type": "reading",
+        "title": "Practise with fictional examples",
+        "prompt": null,
+        "id": "s4-screen0",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Stay within the peer role",
+        "prompt": null,
+        "id": "s4-screen1",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Ordinary concerns and follow-up",
+        "prompt": null,
+        "id": "s4-screen2",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "When safety cannot be assured",
+        "prompt": null,
+        "id": "s4-screen3",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Family violence and child safety",
+        "prompt": null,
+        "id": "s4-screen4",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Handover and factual records",
+        "prompt": null,
+        "id": "s4-screen5",
+        "options": null
+      },
+      {
+        "type": "check",
+        "title": "A dad asks whether he has depression. What is within your role?",
+        "prompt": "A dad asks whether he has depression. What is within your role?",
+        "id": "s4-q0",
+        "options": [
+          "Offer a diagnosis after hearing the story.",
+          "Listen and connect him with a suitable professional.",
+          "Recommend a treatment that worked for someone else."
+        ]
+      },
+      {
+        "type": "check",
+        "title": "Someone says they cannot stay safe tonight. What comes first?",
+        "prompt": "Someone says they cannot stay safe tonight. What comes first?",
+        "id": "s4-q1",
+        "options": [
+          "Call 000 and follow emergency guidance.",
+          "Wait for internal approval.",
+          "Write a detailed report before acting."
+        ]
+      },
+      {
+        "type": "check",
+        "title": "What belongs in the restricted incident record?",
+        "prompt": "What belongs in the restricted incident record?",
+        "id": "s4-q2",
+        "options": [
+          "Your guess about the diagnosis.",
+          "A summary of unrelated stories from the group.",
+          "Relevant words, actions, handover and follow-up."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "A concern after the group",
+        "prompt": "What would you say next?",
+        "id": "s4-screen9",
+        "options": [
+          "“Of course. I promise I won’t tell anyone.”",
+          "“Thanks for telling me. We can talk somewhere quieter. If you’re unsafe, I may need to get help.”",
+          "“Let’s leave it until next week and see how you’re going.”"
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "A concern after the group",
+        "prompt": "What’s your immediate action?",
+        "id": "s4-screen10",
+        "options": [
+          "Wait for the safeguarding lead’s approval.",
+          "Offer to check in tomorrow.",
+          "Call 000, give the location and follow the operator’s instructions."
+        ]
+      },
+      {
+        "type": "fish",
+        "title": "A concern after the group",
+        "prompt": "How do you organise the room and the handover?",
+        "id": "s4-screen11",
+        "options": [
+          "Ask Alex to cover the group. Stay nearby if safe and follow the operator’s instructions.",
+          "Bring everyone into the conversation so they know what’s happening.",
+          "Ask Alex to write a full account before anyone takes action."
+        ]
+      },
+      {
+        "type": "written",
+        "title": "A concern after the group",
+        "prompt": "In your own words, what would you say and do now? Include what you’d tell the safeguarding lead once it’s safe.",
+        "id": "s4-screen12",
+        "options": [
+          "“Of course. I promise I won’t tell anyone.”",
+          "“Thanks for telling me. We can talk somewhere quieter. If you’re unsafe, I may need to get help.”",
+          "“Let’s leave it until next week and see how you’re going.”"
+        ]
+      }
+    ],
+    [
+      {
+        "type": "reading",
+        "title": "Prepare the room",
+        "prompt": null,
+        "id": "s5-screen0",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Run the poll and keep the conversation moving",
+        "prompt": null,
+        "id": "s5-screen1",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Protect the close",
+        "prompt": null,
+        "id": "s5-screen2",
+        "options": null
+      },
+      {
+        "type": "check",
+        "title": "You’re allocated Room 2 for One Year In. Which deck do you open?",
+        "prompt": "You’re allocated Room 2 for One Year In. Which deck do you open?",
+        "id": "s5-q0",
+        "options": [
+          "The One Year In Room 2 deck.",
+          "Any Room 2 deck.",
+          "The One Year In Room 1 deck."
+        ]
+      },
+      {
+        "type": "check",
+        "title": "The results fail to open. How do you carry on?",
+        "prompt": "The results fail to open. How do you carry on?",
+        "id": "s5-q1",
+        "options": [
+          "Ask dads to call out their individual votes.",
+          "Discuss the slide 5 options generally.",
+          "Skip the discussion and close the session."
+        ]
+      },
+      {
+        "type": "practice",
+        "title": "Rehearse the poll fallback",
+        "prompt": null,
+        "id": "s5-screen5",
+        "options": null
+      }
+    ],
+    [
+      {
+        "type": "reading",
+        "title": "Record a solo practice delivery",
+        "prompt": null,
+        "id": "s6-screen0",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Welcome and explain the three activities",
+        "prompt": null,
+        "id": "s6-screen1",
+        "options": null
+      },
+      {
+        "type": "reading",
+        "title": "Close, check and submit",
+        "prompt": null,
+        "id": "s6-screen2",
+        "options": null
+      }
+    ]
+  ]
+}

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Facilitator training | The Dad Club</title>
+<style>
+:root{color-scheme:light;--green:#173a2c;--cream:#f4f0e5;--sage:#e8ebdd;--orange:#c96632;--line:#acb7a8}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--green);font:clamp(16px,1.6vw,19px)/1.6 system-ui,sans-serif}header{background:var(--green);color:var(--cream);border-bottom:5px solid var(--orange)}header>div,main{max-width:1160px;margin:auto;padding:clamp(18px,4vw,44px)}header p{margin:0;font-weight:800;letter-spacing:.12em;font-size:.76em}h1,h2,h3{line-height:1.15}h1{margin:.3em 0 0;font-size:clamp(2rem,5vw,3.8rem)}h2{font-size:clamp(1.65rem,3.5vw,2.7rem);margin:.15em 0 .65em;letter-spacing:-.035em}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(20px,4vw,48px)}nav{align-self:start}nav ol{padding-left:0;list-style:none;margin:.4em 0}nav li+li{margin-top:6px}nav button{width:100%;text-align:left;background:transparent;color:var(--green);border:1px solid transparent;font-size:.86em;padding:.45em .65em}nav button[aria-current=true]{background:var(--sage);border-color:var(--line)}nav button:disabled{opacity:.58;cursor:default}nav button:enabled:hover{border-color:var(--green)}small{display:block;font-size:.78em;margin-top:2px}article{background:#fffcf5;padding:clamp(18px,4vw,44px);border:1px solid var(--line);border-radius:16px;min-height:290px}article p{white-space:pre-line;margin:.8em 0}.marker{font-size:.77em;font-weight:750;letter-spacing:.04em}.progress-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:.86em;font-weight:700}progress{width:100%;height:12px;accent-color:var(--green);margin-bottom:14px}button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--green);padding:.55em .85em;background:var(--green);color:white}button:disabled{opacity:.65;cursor:default}button.secondary,button.choice{color:var(--green);background:#fffdf7}button.choice{width:100%;text-align:left;margin:.25em 0}button.choice:hover{background:var(--sage)}.actions{display:flex;gap:10px;margin-top:1.3em;flex-wrap:wrap}.example,.feedback,.notice{border-left:4px solid var(--orange);padding:.55em 1em;background:var(--sage)}.notice{margin:0 0 1em}textarea{width:100%;min-height:100px;font:inherit;padding:.65em;border:1px solid var(--green);border-radius:8px;background:white}a{color:inherit;text-underline-offset:.18em}:focus-visible{outline:3px solid #a44920;outline-offset:3px}.scene{display:flex;flex-wrap:wrap;gap:12px;margin:1em 0}.person{padding:.4em .7em;border-radius:24px;background:var(--sage);font-size:.85em;font-weight:bold}.person.active{outline:2px solid var(--orange);animation:speak .3s ease both}@keyframes speak{from{transform:translateY(5px)}to{transform:translateY(0)}}.bubble{background:var(--sage);padding:.55em .8em;border-radius:0 12px 12px 12px}.bubble strong{display:block;font-size:.78em}.status{font-size:.88em}@media(max-width:760px){.layout{grid-template-columns:1fr}nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><header><div><p>THE DAD CLUB</p><h1>Facilitator training</h1><a style="color:inherit" href="/facilitator?view=training">Back to facilitator portal</a></div></header>
+<main><div class="layout"><nav aria-label="Course sections"><strong>Sections</strong><ol id="sections"></ol></nav><div>
+<div id="metric" hidden><div class="progress-row"><span id="progress-label"></span><span id="pct"></span></div><progress id="progress" max="100" value="0" aria-labelledby="progress-label"></progress></div>
+<div id="save-status" class="notice" hidden><span id="status" role="status"></span> <button id="retry" type="button" hidden>Retry save</button></div>
+<article id="screen" aria-label="Current training screen"></article>
+<noscript><p>Enable JavaScript to run the training.</p></noscript>
+</div></div></main>
+<script>
+const sections=[{"title": "Set the tone", "minutes": 20, "reading": [{"title": "Before anyone says a word", "body": "A dad arrives alone and hovers near the door. Say hello, show him where people are sitting and explain what will happen in the next few minutes. Give him enough information to settle in without asking him to tell the group why he came. If someone arrives late, acknowledge them and offer a seat. There will be time to catch them up at the next pause.", "tryit": "Say how you would welcome someone whose first words are “I’ve never been to anything like this.”"}, {"title": "Sit alongside the dads", "body": "Opening the session sets a frame. You bring an idea, invite people to try it and make space for their experience. Say “One thing you could try…” or “How might this work for you?” When an example from your own life helps, give the short version and return to the group. Be honest when you don’t know something. You can help someone find a reliable source or appropriate support.", "tryit": "Try replacing “You need to…” with an invitation that still gives a clear next step."}, {"title": "Make it easy to join in", "body": "Start with a low-pressure prompt such as “What’s one thing about becoming a dad you’ve been curious about?” Give people a moment to think. Tell the group once that listening or passing is fine. When someone passes, accept it simply and move on. A fictional example or private note can be enough to give the activity a go.", "tryit": "Compare “Everyone needs to tell us their biggest worry” with “Share something if you’d like, or take a minute to think.” What would each opening feel like?"}, {"title": "Explain privacy in plain language", "body": "Ask people to keep other dads’ stories private and avoid recording the group. Explain that you can’t guarantee what others do outside the room. If someone is unsafe or the law requires action, you may need to involve someone who can help. Keep worksheets private and use fictional examples in training.", "tryit": "Practise explaining privacy without promising secrecy."}, {"title": "A welcome in your own words", "body": "Try this structure: why we’re here, what we’ll do, how you can take part, and what we ask around privacy. “We’ll hear a few different perspectives and try one practical thing. You can speak, listen or pass. Please keep other people’s stories private. If someone is unsafe, I may need to involve someone who can help.” Keep the structure and make the language yours.", "tryit": ""}], "checks": [{"prompt": "A dad says he’d rather listen. What would you say?", "answers": ["“Tell us why you’re passing.”", "“Of course. You’re welcome to listen.”", "“Everyone should try one answer.”"], "correct": 1, "feedback": "Accept the choice without asking for an explanation."}, {"prompt": "A dad asks you to tell him what parenting decision to make.", "answers": ["Give him a rule from your experience.", "Move on without acknowledging the question.", "Acknowledge it and ask what options would fit his situation."], "correct": 2, "feedback": "Offer possibilities within the peer role and leave the decision with the dad."}], "fish": [], "practice": {"title": "Rehearse your welcome", "body": "Take five minutes. Note the four parts of the welcome, say it once and listen for jargon. Say it again in under a minute. Keep a few cue words to use for your recording.", "tryit": ""}}, {"title": "Know the five sessions", "minutes": 35, "reading": [{"title": "The Beginning", "body": "Around 24 weeks before birth. Dads may feel excited, uncertain or both. Invite them to name a quality they want to bring to fatherhood. A value such as being dependable becomes easier to use when it points to something specific a dad can do.", "tryit": "“What would being dependable look like on a busy week?” A dad might choose to ask a support person to check in on Thursday after dinner. Use the guide’s YOU section on the dad you want to be.", "links": [["Open the facilitator guide", "https://thedadclub.sharepoint.com/sites/TheDadClubHQ/_layouts/15/Doc.aspx?sourcedoc=%7B3003BA98-C357-4C46-8410-46301CE71996%7D&action=default"]]}, {"title": "Work an example · The Beginning", "body": "Pick a value such as being curious, dependable or present. Say what that value might look like in an ordinary week. “Being present” might mean putting the phone away for the first five minutes after getting home. Give a dad the option to choose a different value or keep his action private.", "tryit": "Explain the activity aloud in your own words. End with one question dads could answer."}, {"title": "Getting Ready", "body": "Around 12 weeks before birth. Dads may arrive with a plan, a long list or a sense that everything could change. Control, Influence, Accept helps sort what they can do themselves, what they can talk about with someone else and what they need to leave room for.", "tryit": "Packing a bag is within control. Agreeing on a backup plan is influence. The exact timing of birth is uncertain. Try “Which one can you do something with this week?” See slides 9 and 17 for sorting concerns and planning support.", "links": [["Open the facilitator guide", "https://thedadclub.sharepoint.com/sites/TheDadClubHQ/_layouts/15/Doc.aspx?sourcedoc=%7BF470B64F-02F6-49BE-B79A-FFC838F74253%7D&action=default"]]}, {"title": "Work an example · Getting Ready", "body": "Use a dad on changing shifts as your example. He can write down the shifts he already knows, discuss one backup arrangement, and leave room for changes. Ask for one realistic action instead of a plan for every possible outcome. Practise asking what help is welcome.", "tryit": "Explain the activity aloud in your own words. End with one question dads could answer."}, {"title": "Finding Your Feet", "body": "Around 3 months postpartum. Sleep, work and changing relationships may all be competing for attention. The Stress Bucket starts by naming one pressure and then finding something that could ease the load.", "tryit": "A fictional dad has broken sleep and gets work messages after dinner. A handover before leaving work might free up one evening. “What’s one thing that could take a little pressure off, and who could help?” See slide 10 and the support map.", "links": [["Open the facilitator guide", "https://thedadclub.sharepoint.com/sites/TheDadClubHQ/_layouts/15/Doc.aspx?sourcedoc=%7B68D5F366-AC6C-41E7-9A03-F16438209EFD%7D&action=default"]]}, {"title": "Work an example · Finding Your Feet", "body": "Draw two columns: what adds pressure and what might ease it. Add one entry to each using the fictional dad. Then write a specific ask he could make, such as asking a colleague to cover a late inbox one evening. Practise offering this as one possibility.", "tryit": "Explain the activity aloud in your own words. End with one question dads could answer."}, {"title": "One Year In", "body": "Around 12 months postpartum. The jobs people do can be more visible than the work of remembering and planning them. Who Owns the Job? makes the full task visible so dads can consider how it works in their own arrangements.", "tryit": "Use a spare-clothes bag. Someone notices what is missing, packs it and replaces items when they are used. “Who keeps track when things get busy?” See slides 14–18. Offer a fictional or solo example when a conversation at home would be unsuitable.", "links": [["Open the facilitator guide", "https://thedadclub.sharepoint.com/sites/TheDadClubHQ/_layouts/15/Doc.aspx?sourcedoc=%7B6D993C14-0FF1-439F-8DC2-C361D1F762D4%7D&action=default"]]}, {"title": "Work an example · One Year In", "body": "Walk through a school or day care bag across two homes. Only assume responsibility for what is within the dad’s control. Invite a task that matters in his own routine. Notice the difference between getting the bag ready today and checking that it is ready next time.", "tryit": "Explain the activity aloud in your own words. End with one question dads could answer."}, {"title": "The Next Chapter", "body": "Around 24 months postpartum. Dads can reflect on how they have changed and choose a small step to carry forward. Regulate. Connect. Guide. gives them three short cues for a fictional moment with a toddler.", "tryit": "At the park: steady your voice, acknowledge that the toddler wanted to stay, and state one clear next step with a safe option. See slides 12–13. Invite one cue that helps a dad remember what he wants to try.", "links": [["Open the facilitator guide", "https://thedadclub.sharepoint.com/sites/TheDadClubHQ/_layouts/15/Doc.aspx?sourcedoc=%7B7FBE90BF-94CD-40CB-AB26-818FA2D7912F%7D&action=default"]]}, {"title": "Work an example · The Next Chapter", "body": "Practise one line to acknowledge a feeling and one line to set a clear limit. Then name a cue for yourself, such as taking a breath before the five-minute warning. Invite the dads to choose one connection or practical action for their Next Chapter Plan.", "tryit": "Explain the activity aloud in your own words. End with one question dads could answer."}], "checks": [{"prompt": "A dad says he wants to be dependable. What fits The Beginning?", "answers": ["Ask him to pick one small action that expresses the value.", "Give him a list of qualities to adopt.", "Ask him to settle his whole parenting plan."], "correct": 0, "feedback": "Turn the value into something the dad can choose and try."}, {"prompt": "Where does discussing a backup arrangement fit in Getting Ready?", "answers": ["Accept", "Influence", "Control"], "correct": 1, "feedback": "You can influence a shared plan through a conversation."}, {"prompt": "Which prompt fits the Stress Bucket?", "answers": ["“How can you fix all of it?”", "“Who’s managing better than you?”", "“What could ease one pressure this week?”"], "correct": 2, "feedback": "A small source of relief is enough to start."}, {"prompt": "What shows ownership of the bag?", "answers": ["Packing it when reminded.", "Noticing what is missing, packing and replacing it.", "Choosing who gets the credit."], "correct": 1, "feedback": "Ownership includes noticing and follow-up."}, {"prompt": "What fits Regulate. Connect. Guide.?", "answers": ["Steady yourself, acknowledge the feeling and give a clear next step.", "Explain the full reason for the rule while emotions are high.", "Ask the toddler to decide whether it is time to leave."], "correct": 0, "feedback": "The example keeps the response short, connected and clear."}], "fish": [], "practice": null}, {"title": "Listen and share airtime", "minutes": 25, "reading": [{"title": "Ask, wait, listen", "body": "Ask one question and give the room a few seconds. Look for signs that someone is thinking. When a person replies, pick up what mattered to them before deciding whether to follow up. “Sounds like the changing shifts make the nights hard to plan.” Pause so Sam can tell you whether you got it right.", "tryit": ""}, {"title": "When an idea gets challenged", "body": "Someone says planning feels pointless. Acknowledge the possibility that their situation really is unpredictable. “What feels hardest to plan for?” Once you hear the answer you can invite other experiences. If the issue needs more time than you have, acknowledge it and agree what you can come back to.", "tryit": ""}, {"title": "When advice arrives too soon", "body": "A dad can be trying to help and still take up all the space. Thank him briefly, pause the advice and return to the original speaker. “Thanks, Jamie. Let’s hold that thought. Sam, what would fit with your shifts?” If you reopen the room, frame examples as possibilities.", "tryit": ""}, {"title": "When the room is quiet", "body": "Silence can mean people are thinking or that the question is too broad. Wait first. Then offer one fictional example and ask one smaller question. Give everyone the option to think privately. A dad who has already passed can rejoin in his own time.", "tryit": "Think of one question you would use if “How is everyone going?” got no response."}], "checks": [{"prompt": "Sam says shift work makes nights hard to plan. Which response shows you listened?", "answers": ["“Let’s hear Jamie’s routine first.”", "“The changing shifts sound like the tricky bit. Have I got that right?”", "“Have you asked for a fixed roster?”"], "correct": 1, "feedback": "Reflect the concern before trying to solve it."}, {"prompt": "Nobody answers a broad question. What can you try?", "answers": ["Wait briefly, offer an example and narrow the question.", "Call on the quietest dad immediately.", "Fill the silence with your whole story."], "correct": 0, "feedback": "Give thinking time and make the question easier to enter."}], "fish": [0], "practice": null}, {"title": "Explain activities and adapt examples", "minutes": 25, "reading": [{"title": "Give people enough to start", "body": "Say why the activity might help, give one familiar example, state the task and invite a first response. A facilitator needs to know the whole guide. A group usually needs one example and a clear starting instruction. Pause to check what people heard before adding detail.", "tryit": ""}, {"title": "Shorten the explanation", "body": "A long introduction may describe the theory and list every possible version. A shorter one might say, “We’ll sort one concern by what you can do, what you can influence and what you’ll need to leave open. For example, you can pack a bag, but you can’t set the birth date. What’s one concern you want to sort?”", "tryit": ""}, {"title": "Make the Stress Bucket concrete", "body": "“Imagine a dad with broken sleep and extra shifts. Those fill the bucket. One thing that might ease the load is a handover before he leaves work. What’s one other thing that could help?” Offer a fictional example or private reflection before asking for personal stories.", "tryit": ""}, {"title": "Adapt a whole-job example", "body": "If someone parents across homes, use a task they can take responsibility for in their own routine. If they are unsure what ownership means, map noticing, planning, doing and checking. Ask them which step is easiest to miss. Keep the conversation grounded in the practical task.", "tryit": ""}, {"title": "Bring the activity to a close", "body": "Summarise something the group actually noticed. Invite each dad to pick one step he wants to try. If the discussion is running long, shorten the group report-back. Allow dads to keep their next step private.", "tryit": "Say the final sentence you would use before moving on from Who Owns the Job?"}], "checks": [{"prompt": "Which introduction gives dads enough to start?", "answers": ["A list of every example in the guide.", "One purpose, one example and one clear first instruction.", "A request to read the full worksheet before you explain it."], "correct": 1, "feedback": "Give them a concrete task they can begin."}, {"prompt": "How can you adapt Who Owns the Job? for someone parenting across homes?", "answers": ["Keep the activity and invite a task that fits his time with the child.", "Replace the activity with a general discussion about relationships.", "Ask him to use a shared-household example anyway."], "correct": 0, "feedback": "Adapt the setting and keep the steps of ownership."}], "fish": [1, 2], "practice": null}, {"title": "Boundaries, safeguarding and referral", "minutes": 30, "reading": [{"title": "Practise with fictional examples", "body": "These screens rehearse the organisation’s current draft protocol. Before delivering independently, confirm the approved local procedure, on-call lead and backup, reporting pathways and required training. Pause if you need a break. Keep real participant information out of the training.", "tryit": "", "links": [["Dad Club protocol · draft", "https://thedadclub.sharepoint.com/sites/TheDadClubHQ/_layouts/15/Doc.aspx?sourcedoc=%7B024EE67F-F092-4418-8FD0-42073C5CF112%7D&action=default"]]}, {"title": "Stay within the peer role", "body": "Listen and help the person find an appropriate next step. If a dad asks whether his symptoms mean he has a condition, acknowledge the concern and offer to help him find a qualified professional. When someone asks for secrecy, explain the limits before they share further.", "tryit": ""}, {"title": "Ordinary concerns and follow-up", "body": "A dad says he feels out of his depth after a rough week. Acknowledge the experience and ask what support would help. If distress is persistent or affecting daily functioning, offer a quieter conversation and help him connect with a GP or another suitable service. Follow the local procedure when the concerns are urgent.", "tryit": ""}, {"title": "When safety cannot be assured", "body": "If someone describes immediate danger or says they cannot stay safe, take the disclosure seriously. Call Triple Zero (000), give the location and factual concern, and follow the operator’s instructions. Stay nearby if safe. Ask the designated backup to cover the group. Let the safeguarding lead know as soon as it is safe to do so.", "tryit": "Rehearse the venue address and the factual reason for the call.", "links": [["Healthdirect · Calling Triple Zero", "https://www.healthdirect.gov.au/healthcare-and-services/emergency-and-urgent-care/calling-triple-zero"]]}, {"title": "Family violence and child safety", "body": "Listen privately if safe. Acknowledge what was shared and check for immediate danger. Ask whether later contact would be safe. Use the approved specialist and child protection pathways. Avoid investigating, contacting a potentially unsafe person or suggesting mediation. A required external report still needs to be made when the lead is informed.", "tryit": "For a South Australian delivery, locate the reporting guidance before the session.", "links": [["SA Department for Child Protection · Reporting suspected harm", "https://www.childprotection.sa.gov.au/report-suspected-harm"]]}, {"title": "Handover and factual records", "body": "Once immediate action is underway, notify the lead and record the time, relevant words or observations, actions, handover and follow-up owner through the restricted process. Share the minimum necessary. Keep incident details out of the poll, attendance notes and training answers.", "tryit": "Example: “8:10 pm. Participant stated they could not stay safe tonight. Emergency call placed. Venue backup covered the room. Safeguarding lead notified once safe.”"}], "checks": [{"prompt": "A dad asks whether he has depression. What is within your role?", "answers": ["Offer a diagnosis after hearing the story.", "Listen and connect him with a suitable professional.", "Recommend a treatment that worked for someone else."], "correct": 1, "feedback": "Assessment and treatment advice sit with qualified professionals."}, {"prompt": "Someone says they cannot stay safe tonight. What comes first?", "answers": ["Call 000 and follow emergency guidance.", "Wait for internal approval.", "Write a detailed report before acting."], "correct": 0, "feedback": "Emergency action comes before internal approval and documentation."}, {"prompt": "What belongs in the restricted incident record?", "answers": ["Your guess about the diagnosis.", "A summary of unrelated stories from the group.", "Relevant words, actions, handover and follow-up."], "correct": 2, "feedback": "Record necessary facts and keep incident information in the approved channel."}], "fish": [3], "practice": null}, {"title": "Run the night", "minutes": 15, "reading": [{"title": "Prepare the room", "body": "Check the venue address, accessibility, seating, privacy, internet and who can cover the group if needed. Have support details and printed alternatives. Use the PowerPoint deck that matches both the session and the assigned room. Sign into the approved browser session on the presentation laptop and check what the projector displays.", "tryit": ""}, {"title": "Run the poll and keep the conversation moving", "body": "The poll is scheduled to open at the session start. Invite voluntary votes using slide 4, then use Close voting and show results from the slideshow. Check that the correct room’s results open, then return to the deck. If the poll or result fails, use the options on slide 5 as general prompts. Keep individual votes private. Test using an authorised test session or narrate the steps without affecting a live poll.", "tryit": ""}, {"title": "Protect the close", "body": "Use the current guide for exact timings. An example 75-minute shape is 10 minutes for welcome and poll, 50 minutes for the main discussion and activities, 10 minutes for the private action plan and 5 minutes for support, feedback and close. If discussion runs long, shorten the share-back. Leave time for a practical takeaway and support information.", "tryit": ""}], "checks": [{"prompt": "You’re allocated Room 2 for One Year In. Which deck do you open?", "answers": ["The One Year In Room 2 deck.", "Any Room 2 deck.", "The One Year In Room 1 deck."], "correct": 0, "feedback": "The session and room both matter."}, {"prompt": "The results fail to open. How do you carry on?", "answers": ["Ask dads to call out their individual votes.", "Discuss the slide 5 options generally.", "Skip the discussion and close the session."], "correct": 1, "feedback": "The slide 5 fallback keeps the discussion moving and protects privacy."}], "fish": [], "practice": {"title": "Rehearse the poll fallback", "body": "Take five minutes. Talk through opening the right deck, inviting the votes, using the slide button and returning to the deck. Then say your first sentence if the results fail to appear.", "tryit": ""}}, {"title": "Prepare and record", "minutes": 30, "reading": [{"title": "Record a solo practice delivery", "body": "Film yourself as if you are sitting with a group of dads. Aim for 5–7 minutes in one video, in your own words. Use fictional examples and keep participants out of the recording. Allow about 15 minutes to prepare, up to 7 minutes to record, and the rest to play it back and submit privately.", "tryit": ""}, {"title": "Welcome and explain the three activities", "body": "Welcome · 45–60 seconds. Explain the purpose, how to speak or pass, and privacy limits.\nControl, Influence, Accept · 60–90 seconds. Give one concern and show how to sort it.\nThe Stress Bucket · 60–90 seconds. Show one pressure, one source of relief and an invitation to ask for support.\nWho Owns the Job? · 60–90 seconds. Walk through noticing, planning, doing and following up. Invite an answer that could fit different households.", "tryit": ""}, {"title": "Close, check and submit", "body": "Close · 30–60 seconds. Invite a small practical takeaway, remind dads where to find support and thank them. Play the recording back to check sound and picture. Send it through the private channel supplied by your trainer. Your trainer reviews warmth and clarity, accuracy across the three activities, and whether the close helps dads leave with a next step.", "tryit": ""}], "checks": [], "fish": [], "practice": null}];
+const scenes=[
+ {name:'Advice takes over',session:'Getting Ready',setup:'You ask what feels hardest to prepare for.',open:[['Sam','I don’t think any of this planning will help once the baby’s here.'],['Jamie','You just need to set a routine early. We’ve got ours sorted already.']],
+ options:[
+ ['Ask Sam what feels hardest to plan for, then invite another take.','Sam','Probably nights. I work shifts and don’t know what I can offer.','You hear Sam out before inviting other experiences.'],
+ ['Ask Jamie to share his routine with the group.','Jamie','Sure. I can run you through the whole week.','That example might help later. Sam hasn’t had a chance to explain his concern.'],
+ ['Move the group straight to the planning checklist.','Sam','Righto.','This keeps time, but the concern goes unanswered.']],
+ turn:['Alex','I’m happy just listening tonight.'],prompt:'What would you say to Alex and the group?',example:'“Of course, Alex. You’re welcome to listen. For anyone who wants to jump in, what’s one thing you could plan before the baby comes?”',criteria:'Accept Alex’s choice, avoid asking why he passed and give the rest of the group a way in.'},
+ {name:'The room goes quiet',session:'Finding Your Feet',setup:'You’ve introduced the Stress Bucket and asked what’s filling it. Nobody answers for a few seconds.',open:[['Alex','That’s a pretty big question.'],['Sam','I don’t really know where to start.']],
+ options:[
+ ['Give them a few seconds, then offer a fictional example and a smaller question.','Sam','I can think of one thing if we’re starting small.','Wait time and a concrete prompt make it easier to enter the discussion.'],
+ ['Go around the table and require everyone to name one stressor.','Alex','I’d rather not go into it.','A compulsory round can put people under pressure to disclose.'],
+ ['Talk through your own week in detail to fill the silence.','Jamie','Is it our turn after that?','A brief example could help. A long story shifts airtime away from the group.']],
+ turn:['Jamie','Does it have to be something personal?'],prompt:'Explain the task in plain language and offer another way to take part.',example:'“You can use a made-up example. Say a dad’s running on broken sleep and has extra shifts. What’s one thing that might take a bit of pressure off?”',criteria:'Keep the purpose clear, make the first step small and leave room to pass.'},
+ {name:'Two very different households',session:'One Year In',setup:'The group is discussing who owns a recurring job from noticing it through to follow-up.',open:[['Jamie','I just do whatever my partner asks me to do. It’s easier that way.'],['Alex','I parent across two homes. That doesn’t really fit my situation.']],
+ options:[
+ ['Acknowledge both examples and ask what ownership could look like in either household.','Alex','I can use the school bag example. That applies at both places.','This makes room for different arrangements and keeps the activity’s purpose.'],
+ ['Explain that every household should divide the work in the same way.','Alex','That still doesn’t fit for me.','A universal rule leaves less space for the dads’ actual circumstances.'],
+ ['Drop the activity when Alex says it doesn’t fit.','Sam','I was hoping to hear how others do it.','Adapting the example could keep it relevant without losing the activity.']],
+ turn:['Sam','I’m not sure what you mean by owning a job.'],prompt:'Explain it in your own words with one everyday example, then ask an open question.',example:'“Take the spare clothes bag. Someone notices it needs a refill, gets the clothes together and replaces what gets used. What would taking the whole job look like in your household?”',criteria:'Make the difference concrete and give the group room to describe what works for them.'}
+];
+const lessons=[
+ {title:'Listen before moving the conversation on', points:['When someone doubts an activity, acknowledge what feels difficult and ask a specific follow-up. Let them answer before opening the question to the room.','If unsolicited advice takes over, thank the person, pause the advice and return to the speaker. Offer examples as possibilities dads can take or leave.','A dad can listen, pass or use a fictional example. Leave the invitation open without asking him to explain why.'],
+ check:['A dad says the activity feels unrealistic. What comes first?',['Explain why the activity is useful.','Ask what feels unrealistic in his situation.','Ask someone else to answer instead.'],1,'A specific question helps you hear what sits behind the concern.'],
+ follow:[
+ [['Sam','The hard part is knowing whether I can help at night if my shifts move around.'],'What would you ask first?',['“What’s one part of the week you can plan for?”','“Which night will you commit to?”','“Can you rearrange your roster?”'],0,'Start with a part of the week he can actually influence.'],
+ [['Jamie','I can send everyone our exact routine. It sorted us out.'],'How would you share the airtime?',['“Great, can you walk us through every step?”','“Let’s move on from routines altogether.”','“Thanks, Jamie. Let’s pause there. Sam, what might fit with your shifts?”'],2,'Acknowledge Jamie briefly and return the conversation to Sam.']]},
+ {title:'Give people an easier way into the conversation',points:['Give people a moment to think after asking a question. If silence continues, reduce the size of the question or offer a fictional example.','The Stress Bucket asks what adds to someone’s load and what might take a little pressure off. One example is enough to get started.','Offer speaking, thinking privately and passing as genuine choices. When an idea is too large to tackle, ask for a small step or one person who could help.'],
+ check:['What’s a good first prompt for the Stress Bucket?',['“What’s one thing adding to the load this week?”','“Tell us everything that’s stressing you.”','“Set a goal to solve your biggest problem by next week.”'],0,'One concrete prompt is easier to answer and leaves the depth of disclosure up to each dad.'],
+ follow:[
+ [['Sam','I could write it down, but I don’t want to read it out.'],'How would you respond?',['“Could you at least read one line?”','“Absolutely. You can keep it private.”','“It’s probably best to skip the whole exercise.”'],1,'Private reflection is a valid way to take part.'],
+ [['Alex','My bucket’s full of work and broken sleep. Changing all of it feels impossible.'],'How would you narrow the question?',['Ask him to make a complete plan for his week.','Suggest he follow another dad’s routine.','Ask what might take a little pressure off and who could help.'],2,'Invite one manageable action and make space for support.']]},
+ {title:'Explain an activity so different households can use it',points:['Owning a recurring job includes noticing it, planning it, doing it and following up. Use a familiar example to make those steps concrete.','Dads may live across households, have different work patterns or share care differently. Invite them to choose a realistic example or use a fictional one.','When dads disagree, reflect the useful part of what each has said and bring the conversation back to the task. Ask for an example of what would work in their situation.'],
+ check:['Which example shows ownership of the full task?',['Packing the bag when asked.','Deciding that everyone needs the same system.','Checking what’s missing, packing the bag and replacing what was used.'],2,'Ownership includes noticing and following up as well as doing.'],
+ follow:[
+ [['Alex','Across two homes, I could check the bag before pick-up.'],'How would you build on this?',['Ask what Alex would notice, do and follow up in that example.','Ask Alex to arrange the same routine in both homes.','Move to a household with a shared address.'],0,'Use his example to make the activity concrete.'],
+ [['Jamie','I still reckon asking me to do it works fine for us.'],'How would you handle the difference?',['Tell Jamie he has missed the point.','Acknowledge it works for him and ask who keeps track when things get busy.','Ask everyone to vote on whose approach is right.'],1,'Use curiosity to explore the task without judging the household.']]}
+];
+scenes.push({
+ name:'A concern after the group',session:'Safeguarding practice',
+ setup:'People are gathering their things. Sam asks to speak with you. Your designated backup is still in the room.',
+ open:[['Sam','Can I tell you something and keep it between us? I’m really struggling tonight.']],
+ options:[
+  ['“Of course. I promise I won’t tell anyone.”','Sam','I don’t know if I can keep myself safe tonight.','Acknowledge the concern and explain that you may need to involve help for safety.','review'],
+  ['“Thanks for telling me. We can talk somewhere quieter. If you’re unsafe, I may need to get help.”','Sam','I don’t know if I can keep myself safe tonight.','You gave Sam space to talk while explaining the limits of privacy.','preferred'],
+  ['“Let’s leave it until next week and see how you’re going.”','Sam','I don’t know if I can keep myself safe tonight.','Respond now. A concerning disclosure needs immediate attention.','review']
+ ],
+ turn:['Alex','I’ve covered the group and the operator is giving instructions. What do you need for the handover?'],
+ prompt:'In your own words, what would you say and do now? Include what you’d tell the safeguarding lead once it’s safe.',
+ example:'“Sam, help is on the way. I’ll stay nearby if it’s safe and follow the operator’s instructions.” Once safe, tell the safeguarding lead what Sam said, the time, actions taken and who took over. Record necessary facts through the restricted process.',
+ criteria:'Keep the emergency response first, describe safe support and give a brief factual handover.'
+});
+lessons.push({follow:[
+ [['Sam','I don’t know if I can keep myself safe tonight.'],'What’s your immediate action?',
+ ['Wait for the safeguarding lead’s approval.','Offer to check in tomorrow.','Call 000, give the location and follow the operator’s instructions.'],2,
+ 'If safety cannot be assured, call 000. The internal handover follows as soon as it’s safe.'],
+ [['Alex','I’m free to help. What do you need me to do?'],'How do you organise the room and the handover?',
+ ['Ask Alex to cover the group. Stay nearby if safe and follow the operator’s instructions.','Bring everyone into the conversation so they know what’s happening.','Ask Alex to write a full account before anyone takes action.'],0,
+ 'Your backup covers the group. Share necessary facts through the approved handover once safe.']
+]});
+const $=id=>document.getElementById(id);
+const screen=$('screen'), menu=$('sections');
+let data,revision=0,review=null,pending=null,busy=false;
+const stateUrl='/facilitator/training/state',videoUrl='/facilitator/training/video';
+function notice(message='',retry=false){
+ $('save-status').hidden=!message;
+ $('status').textContent=message;
+ $('retry').hidden=!retry;
+}
+async function send(url,body){
+ const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ return {ok:response.ok,status:response.status,value:await response.json()};
+}
+async function load(){
+ try{
+  const response=await fetch(stateUrl,{cache:'no-store'});
+  if(!response.ok)throw Error();
+  const saved=await response.json();
+  data=saved.state;revision=saved.revision;review=saved.review;
+  pending=null;notice();render(false);
+ }catch{
+  notice('Couldn’t load your training. Check your sign-in or connection, then try again.',true);
+  $('retry').onclick=load;
+ }
+}
+function command(type,args={}){
+ if(pending||busy)return;
+ pending={type,...args,id:crypto.randomUUID(),revision};
+ savePending();
+}
+async function savePending(){
+ if(busy||!pending)return;
+ busy=true;
+ const controls=[...document.querySelectorAll('#screen button,#sections button,#screen textarea')].filter(x=>!x.disabled);
+ controls.forEach(x=>x.disabled=true);
+ notice('Saving…');
+ try{
+  const result=await send(stateUrl,pending);
+  if(result.status===409&&result.value.state){
+   notice('Another device updated your course. Retry this answer if the same screen is still open, or reload saved progress.');
+   const v=result.value,p=pending;
+   const i=v.state.active, step=units[i]?.[v.state.positions[i]??0], original=units[data.active]?.[data.positions[data.active]??0];
+   if(p.type==='answer'||p.type==='advance'){
+    if(step?.id===p.screen){
+     data=v.state;revision=v.revision;review=v.review;pending={...p,revision};notice('Your answer or step is still here. Retry to save it.',true);$('retry').onclick=savePending;return;
+    }
+   }else if((p.type==='back'||p.type==='revisit')&&i===data.active&&step?.id===original?.id&&v.state.positions[i]===data.positions[i]){
+    data=v.state;revision=v.revision;review=v.review;pending={...p,revision};notice('Retry to save your place.',true);$('retry').onclick=savePending;return;
+   }
+   pending=null;
+   const reload=el('button','Load saved progress','secondary',$('save-status'));reload.type='button';reload.onclick=()=>{reload.remove();load();};
+   return;
+  }
+  if(!result.ok)throw Error(result.value.error);
+  ({state:data,revision,review}=result.value);pending=null;notice();render();
+ }catch(e){
+  notice((e.message&&e.message!=='Failed to fetch'?e.message:'Couldn’t save. Your answer is still on this screen.')+' Retry to continue.',true);
+  $('retry').onclick=savePending;
+ }finally{busy=false;controls.forEach(x=>x.disabled=false);}
+}
+const units=sections.map((section,i)=>{
+ const screens=section.reading.map(card=>({type:'reading',...card}));
+ screens.push(...section.checks.map((question,index)=>({type:'check',...question,id:'s'+i+'-q'+index})));
+ for(const f of section.fish){
+  const s=scenes[f];
+  screens.push({type:'fish',f,title:s.name,prompt:'What would you say next?',turn:s.open,options:s.options});
+  lessons[f].follow.forEach(([turn,prompt,answers,correct,feedback],j)=>{
+   const options=answers.map((text,index)=>[text,turn[0],
+     f===3 ? (j===0?'I can tell you where we are.':'I’ll cover the group while you stay with Sam.') :
+     (index===correct?(j===0?'Yeah, I can work with that.':'That gives me something to try.'):'I’m still not sure that fits for me.'),
+     feedback,index===correct?'preferred':'review']);
+   screens.push({type:'fish',f,title:s.name,prompt,turn:[turn],options});
+  });
+  screens.push({type:'written',f,title:s.name,...s});
+ }
+ if(section.practice)screens.push({type:'practice',...section.practice});
+ return screens;
+});
+function el(tag,txt,cls,parent=screen){
+ const node=document.createElement(tag);
+ if(txt)node.textContent=txt;
+ if(cls)node.className=cls;
+ parent.append(node);
+ return node;
+}
+function button(text,run,parent=screen,cls=''){
+ const b=el('button',text,cls,parent);b.type='button';b.onclick=run;return b;
+}
+function heading(title,focus=true){
+ const h=el('h2',title);h.tabIndex=-1;if(focus)h.focus();
+}
+function nextSection(index){
+ command("section",{index});
+}
+function unlocked(i){return i===0||Boolean(data.completed[i-1]);}
+function nav(){
+ menu.replaceChildren();
+ sections.forEach((section,i)=>{
+  const li=el('li','','',menu);
+  const b=button(section.title,()=>nextSection(i),li);
+  b.disabled=!data.started||!unlocked(i);
+  if(data.started&&data.active===i)b.setAttribute('aria-current','true');
+  el('small',section.minutes+' min'+(data.completed[i]?' · Complete':data.started&&!unlocked(i)?' · Locked':''),'',b);
+ });
+}
+function actions(i,at,label,advance){
+ const wrap=el('div','','actions');
+ if(at>0)button('Back',()=>go(i,at-1),wrap,'secondary');
+ if(label)return button(label,advance,wrap);
+}
+function go(i,at){command(data.completed[i]&&data.positions[i]===units[i].length?"revisit":"back");}
+function screenId(i,at){return units[i][at].id||'s'+i+'-screen'+at;}
+function advance(i,at){command('advance',{screen:screenId(i,at)});}
+function save(id,value){command('answer',{screen:id,value});}
+function speakers(step){
+ const names=[...new Set(scenes[step.f].open.map(x=>x[0]).concat(scenes[step.f].turn[0],...lessons[step.f].follow.map(x=>x[0][0])))];
+ const row=el('div','','scene');
+ return new Map(names.map(n=>[n,el('span',n,'person',row)]));
+}
+function say([name,quote],people){
+ people.forEach((node,n)=>node.classList.toggle('active',n===name));
+ const bubble=el('div','','bubble');
+ el('strong',name,'',bubble);el('span',quote,'',bubble);
+}
+let stopReadingTimer=()=>{};
+function gateReading(button,step,i,at){
+ const id=i+':'+at;
+
+ const words=[step.title,step.body,step.tryit].filter(Boolean).join(' ').trim().split(/\s+/).length;
+ const target=Math.max(8,Math.ceil(words*60/240));
+ let elapsed=0;
+ if(data.readDone[id])return;
+ button.disabled=true;
+ const original=button.textContent;
+ const ready=el('span','','status',button.parentElement);
+ ready.setAttribute('role','status');
+ let last=performance.now(), visible=!document.hidden;
+ function tick(){
+  const now=performance.now();
+  if(visible)elapsed=Math.min(target,elapsed+Math.max(0,(now-last)/1000));
+  last=now;
+  const seconds=Math.ceil(target-elapsed);
+  if(seconds===0){
+   button.disabled=false;button.textContent=original;
+   ready.textContent='You can continue now.';
+   stopReadingTimer();
+  }else{
+   const text=original+' in '+seconds+' s';
+   if(button.textContent!==text)button.textContent=text;
+  }
+ }
+ function visibility(){
+  tick();visible=!document.hidden;
+ }
+ const timer=setInterval(tick,200);
+ document.addEventListener('visibilitychange',visibility);
+ stopReadingTimer=()=>{
+  clearInterval(timer);
+  document.removeEventListener('visibilitychange',visibility);
+  stopReadingTimer=()=>{};
+ };
+ tick();
+}
+function renderVideoConfirmation(){
+ screen.replaceChildren();
+ $('metric').hidden=true;
+ el('p','Awaiting review','marker');
+ heading('Thanks for sending your practice video');
+ el('p','I appreciate the time you’ve put into getting ready to support new dads. Practising the welcome, the activities and the close in your own words is a big part of making a Dad Club session feel like a real conversation.');
+ el('p','Your video is ready for trainer review. We’ll review it alongside your course responses and be in touch with feedback and your next step. Please wait for us to confirm you’re ready before facilitating a session on your own.','notice');
+ el('p','Thanks again for being part of this. — Pete');
+ button('Back to training',()=>render(),screen,'secondary');
+}
+let readyUpload=null;
+function videoStep(){
+ const labels={awaiting_review:'Awaiting review',rerecord:'Another recording requested',approved:'Approved'};
+ if(review){
+  el('p',labels[review.status],'notice');
+  if(review.feedback)el('p',review.feedback,'feedback');
+  const link=el('a','Open your submitted recording');link.href=videoUrl;link.target='_blank';link.rel='noopener';
+  if(review.status==='awaiting_review')button('View Pete’s thank-you',renderVideoConfirmation);
+  if(review.status!=='rerecord')return;
+ }
+ heading(review?'Upload a new practice recording':'Upload your practice recording',false);
+ el('p','Record 5–7 minutes: welcome the dads, explain the three activities in your own words, then close the session. Use fictional examples only.');
+ el('p','MP4, MOV or WebM, up to 50 MB. If your file is larger, export it at a lower resolution before uploading. Only you and authorised reviewers can open it.','status');
+ const wrap=el('div','','actions'),label=el('label','Choose video','',wrap);
+ const file=el('input','','',label);file.type='file';file.accept='video/mp4,video/quicktime,video/webm';
+ const status=el('p','','status');status.setAttribute('role','status');
+ const upload=button('Upload and submit',async()=>{
+  const selected=file.files[0];
+  if(!selected){status.textContent='Choose a video first.';return;}
+  upload.disabled=true;file.disabled=true;
+  try{
+   if(readyUpload?.selected!==selected)readyUpload=null;
+   if(!readyUpload){
+    status.textContent='Preparing private upload…';
+    const prepared=await send(videoUrl,{type:'prepare',mime:selected.type,size:selected.size});
+    if(!prepared.ok)throw Error(prepared.value.error);
+    status.textContent='Uploading video. Keep this tab open…';
+    const form=new FormData();form.append('cacheControl','0');form.append('',selected);
+    try{await fetch(prepared.value.url,{method:'PUT',body:form,credentials:'omit'});}catch{}
+    readyUpload={selected,file:prepared.value.file};
+   }
+   status.textContent='Checking and submitting your recording…';
+   const result=await send(videoUrl,{type:'submit',file:readyUpload.file});
+   if(!result.ok){if(result.status===409&&result.value.error?.includes('verified'))readyUpload=null;throw Error(result.value.error);}
+   review=result.value.review;readyUpload=null;renderVideoConfirmation();
+  }catch(e){status.textContent=(e.message||'Couldn’t submit. Please try again.');upload.disabled=false;file.disabled=false;}
+ },wrap);
+}
+let showWelcome=true;
+function render(focus=true){
+ stopReadingTimer();
+ screen.replaceChildren();nav();
+ $('metric').hidden=!data.started;
+ if(!data.started){
+  if(showWelcome){
+   el('p','A welcome from Pete','marker');
+   heading('Thanks for getting involved',focus);
+   el('p','I’m Pete, the founder of The Dad Club. Thanks for giving your time to help make the first years of fatherhood a little less isolating for new dads around Australia.');
+   el('p','Becoming a dad gave me plenty to talk about. I didn’t always know where to have those conversations. I started The Dad Club so dads could sit down together, hear how others were going and have an honest chat about what was changing for them.');
+   el('p','As a facilitator, you help make that possible. Some dads will have plenty to say. Others might be happy to listen for the whole night. A warm welcome and a bit of room to join in when they’re ready can go a long way.');
+   el('p','I’m grateful you’re part of this. Thanks for making time for the dads who walk through the door.');
+   el('p','Pete','marker');
+   button('How to use the training',()=>{showWelcome=false;render();});
+   return;
+  }
+  heading('How to use this training',focus);
+  el('p','Open the course on a laptop. Allow about three paid hours, including your practice recording. You can complete it in more than one sitting.','notice');
+  const steps=el('ol');
+  const instructions=[
+   ['Move through one screen at a time.', 'Use Continue to move forward and Back to revisit the previous screen. The Sections menu opens any section you’ve already unlocked. Finish the current section to unlock the next one.'],
+   ['Read while Continue counts down.', 'The wait is based on the amount of text. It pauses if you switch to another tab. When Continue becomes available, you can move on or take longer to read. Reading screens you’ve already finished open without the wait.'],
+   ['Use the progress bar for your current section.', 'It shows how far you’ve moved through that section and starts again when you open a new one. It measures progress through screens.'],
+   ['Answer, then review the feedback.', 'Choose an option to see feedback. In a fishbowl, read what the dads say and choose how you’d respond. When asked for a written reply, type what you’d say before selecting See a worked example. Use fictional information only.'],
+   ['Resume on any device.', 'Sign in to the facilitator portal on a laptop to resume your saved screen. In the final section, you can upload your practice recording privately.']
+  ];
+  for(const [title,detail] of instructions){
+   const item=el('li','','',steps);
+   el('strong',title+' ','',item);
+   el('span',detail,'',item);
+  }
+  el('p','Your answers are saved to your facilitator account for trainer review.','status');
+  const introActions=el('div','','actions');
+  button('Back to welcome',()=>{showWelcome=true;render();},introActions,'secondary');
+  button('Start training',()=>nextSection(0),introActions);return;
+ }
+ const i=data.active,section=sections[i],at=data.positions[i]||0,items=units[i],step=items[at];
+ const done=Boolean(data.completed[i]);
+ const percent=done?100:Math.floor(at/items.length*100);
+ $('progress-label').textContent=section.title+' progress';
+ $('pct').textContent=percent+'%';
+ $('progress').value=percent;
+ if(done&&at===items.length){
+  el('p',section.minutes+' min section','marker');
+  if(i===6){
+   heading('Training screens complete',focus);
+   videoStep();
+  }else{
+   heading('Section complete',focus);
+   el('p','You can revisit the reading or continue to the next section.');
+  }
+  button('Review this section',()=>go(i,0),screen,'secondary');
+  if(i<6)button('Next section',()=>nextSection(i+1));
+  return;
+ }
+ el('p',({reading:'Read',check:'Knowledge check',fish:'Fishbowl · choose a response',written:'Fishbowl · your own words',practice:'Practise'})[step.type]+' · '+(at+1)+' of '+items.length,'marker');
+ heading(step.title||step.prompt,focus);
+ const id=step.id||'s'+i+'-screen'+at;
+ const prior=data.responses[id];
+ const onward=()=>advance(i,at);
+ if(step.type==='reading'||step.type==='practice'){
+  el('p',step.body);
+  if(step.tryit)el('p',step.tryit,'example');
+  for(const [label,url] of step.links||[]){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';}
+  const forward=actions(i,at,at+1===items.length?(i===6?'Finish training screens':'Finish section'):'Continue',onward);
+  if(step.type==='reading')gateReading(forward,step,i,at);
+  return;
+ }
+ if(step.type==='check'){
+  if(prior){
+   el('p','You chose: '+step.answers[prior.value]);
+   el('p',(prior.value===step.correct?'Correct. ':'Suggested answer: '+step.answers[step.correct]+' ')+step.feedback,'feedback');
+   actions(i,at,at+1===items.length?'Finish section':'Continue',onward);
+  }else{
+   step.answers.forEach((answer,k)=>button(answer,()=>{save(id,k);},screen,'choice'));
+   actions(i,at);
+  }
+  return;
+ }
+ const s=scenes[step.f];
+ const position=items.slice(0,at).filter(x=>x.f===step.f&&x.type==='fish').length;
+ if(position===0)el('p',s.setup);
+ const people=speakers(step);
+ const clue=items.slice(0,at).filter(x=>x.f===step.f&&x.type==='fish').at(-1);
+ if(position>0&&clue){
+  const prevAt=items.indexOf(clue),previous=data.responses['s'+i+'-screen'+prevAt];
+  if(previous){
+   const a=clue.options[previous.value];say([a[1],a[2]],people);
+  }
+ }
+ if(step.type==='fish'){
+  step.turn.forEach(turn=>say(turn,people));
+  el('h3',step.prompt);
+  if(prior){
+   const a=step.options[prior.value];say(['You',a[0]],people);say([a[1],a[2]],people);
+   el('p',a[3],'feedback');actions(i,at,'Continue',onward);
+  }else{
+   step.options.forEach((option,k)=>button(option[0],()=>{save(id,k);},screen,'choice'));
+   actions(i,at);
+  }
+ }else{
+  say(s.turn,people);
+  if(prior){
+   el('p','Your reply: '+prior.value);
+   el('p','Worked example: '+s.example,'feedback');el('p',s.criteria);
+   actions(i,at,at+1===items.length?'Finish section':'Continue',onward);
+  }else{
+   const label=el('label',s.prompt);label.htmlFor='reply';
+   const input=el('textarea');input.id='reply';input.maxLength=2000;
+   const status=el('p');status.setAttribute('role','status');
+   actions(i,at,'See a worked example',()=>{
+    if(!input.value.trim()){status.textContent='Write a short reply first.';input.focus();return;}
+    save(id,input.value.trim());
+   });
+  }
+ }
+}
+load();
+
+</script></body></html>

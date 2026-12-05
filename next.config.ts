@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  outputFileTracingIncludes: { "/facilitator/training": ["./facilitator-course/course.html"] },
   partialPrefetching: true,
   turbopack: {
     rules: {
