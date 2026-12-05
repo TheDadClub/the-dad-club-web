@@ -56,7 +56,10 @@ async function Workspace({ searchParams }: {searchParams: Params}) {
       <nav aria-label="Facilitator sections" className="mt-5 flex flex-wrap gap-1 lg:grid">
         {tabs.map(([id,label])=><Link key={id} href={id==="overview"?"/facilitator":`?view=${id}`} aria-current={id===view?"page":undefined} className={`rounded-lg px-3 py-2 font-semibold ${id===view?"bg-white/20":"hover:bg-white/10"}`}>{label}</Link>)}
       </nav>
-      <form action={facilitatorSignOut}><button className="mt-6 underline underline-offset-4">Sign out</button></form>
+      <div className="mt-6 space-y-3">
+        <Link href="/" className="inline-block underline underline-offset-4">Back to The Dad Club website</Link>
+        <form action={facilitatorSignOut}><button className="underline underline-offset-4">Sign out</button></form>
+      </div>
     </aside>
     <main className="mx-auto w-full max-w-6xl space-y-5 px-5 py-10 md:px-12">
       <p className="text-sm font-bold uppercase tracking-[.14em] text-[#8c411d]">Facilitator workspace</p>
