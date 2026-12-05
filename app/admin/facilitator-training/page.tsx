@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { requireAdmin } from "../../../lib/admin";
 import { uuid } from "../../../lib/facilitatorPortal";
+import legacyManifest from "../../../facilitator-course/legacy-manifest.json";
 import { sections, units } from "../../../lib/trainingProgress";
 import { loadTraining } from "../../../lib/trainingServer";
 import { reviewTraining } from "./actions";
@@ -35,11 +36,19 @@ async function Review({searchParams}:Props){
         {results.state.started&&<p>Last screen: {sections[results.state.active]?.title} · {units[results.state.active]?.[results.state.positions[results.state.active]??0]?.title??"Section complete"}</p>}
         {sections.map((s,i)=>{
           const answers=units[i].filter(step=>results.state.responses[step.id]);
-          const read=units[i].filter((step,j)=>step.type==="reading"&&results.state.readDone[`${i}:${j}`]).length;
+          const read=units[i].filter(step=>step.type==="reading"&&results.state.readDone[step.id]).length;
           return <details key={s.title} className="border-t border-[#173A2C]/15 py-2"><summary className="cursor-pointer font-bold">{s.title} · {results.state.completed[i]?"Complete":`${read} reading screens completed`} · {answers.length} answers</summary>
             {answers.map(step=>{const submitted=results.state.responses[step.id];return <div key={step.id} className="mt-3"><p className="font-bold">{step.prompt||step.title}</p><p className="whitespace-pre-wrap break-words">{typeof submitted.value==="number"?step.options?.[submitted.value]:submitted.value}</p></div>;})}
           </details>;
         })}
+        {!!Object.keys(results.state.legacyResponses).length&&<details className="border-t border-[#173A2C]/15 py-2">
+          <summary className="cursor-pointer font-bold">Answers from the earlier pilot</summary>
+          <p>These answers belong to earlier screens and aren’t attached to revised questions.</p>
+          {legacyManifest.units.flat().filter(step=>results.state.legacyResponses[step.id]).map(step=>{
+            const submitted=results.state.legacyResponses[step.id];
+            return <div key={step.id} className="mt-3"><p className="font-bold">{step.prompt||step.title}</p><p className="whitespace-pre-wrap break-words">{typeof submitted.value==="number"?step.options?.[submitted.value]:submitted.value}</p></div>;
+          })}
+        </details>}
       </section>
       <section className={box}><h3 className="text-xl font-black">Practice recording</h3>
         {results.review?<><p className="font-bold">{statuses[results.review.status]}</p><a className="underline" target="_blank" rel="noopener noreferrer" href={`${base}/video?facilitator=${selected.user_id}`}>Open private recording</a>

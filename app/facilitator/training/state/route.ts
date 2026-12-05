@@ -1,4 +1,4 @@
-import { applyTrainingCommand } from "../../../../lib/trainingProgress";
+import { applyTrainingCommand, courseVersion } from "../../../../lib/trainingProgress";
 import { loadTraining, trainingActor, trainingBody, trainingJson } from "../../../../lib/trainingServer";
 import { uuid } from "../../../../lib/facilitatorPortal";
 
@@ -15,6 +15,7 @@ export async function POST(req:Request) {
   if(!body || typeof body.id!=="string" || !uuid.test(body.id) || typeof body.revision!=="number")
     return trainingJson({error:"Invalid training update."},400);
 
+  if(body.courseVersion!==courseVersion) return trainingJson({error:"The course has been updated. Reload the training page before continuing."},400);
   const {database,user}=actor;
   const previous=await loadTraining(database,user.id);
   if(previous.progress?.last_command===body.id)

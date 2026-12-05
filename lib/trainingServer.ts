@@ -1,7 +1,7 @@
 import "server-only";
 import { createAdminDatabase } from "./admin";
 import { createAuthClient } from "./supabase/server";
-import { emptyState, type TrainingState } from "./trainingProgress";
+import { upgradeTrainingState } from "./trainingProgress";
 
 export const trainingBucket = "facilitator-practice";
 export const videoMaxBytes = 52_428_800;
@@ -24,7 +24,7 @@ export async function loadTraining(database: ReturnType<typeof createAdminDataba
   ]);
   if (p.error || r.error) throw p.error || r.error;
   return { progress:p.data, review:r.data,
-    state:(p.data?.course_state ?? emptyState) as TrainingState, revision:p.data?.revision ?? 0 };
+    state:upgradeTrainingState(p.data?.course_state), revision:p.data?.revision ?? 0 };
 }
 
 export function trainingJson(body: unknown,status=200) {
