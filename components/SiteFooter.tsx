@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const exploreLinks = [
-  { href: "/hat", label: "The Hat" },
+  { href: "/hat", label: "The hat" },
   { href: "/#about", label: "About" },
   { href: "/#program", label: "The program" },
   { href: "/gift", label: "Gift a dad" },
@@ -17,6 +17,7 @@ const involvementLinks = [
 
 const accountLinks = [
   { href: "/members/login", label: "Member login" },
+  { href: "/facilitator/login", label: "Facilitator login" },
   { href: "/admin/login", label: "Admin login" },
 ];
 
